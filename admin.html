@@ -8,13 +8,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>Admin | Don Mihai</title>
 <link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="style.css">
-<script src="admin.js" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="admin.js?v=3" defer></script>
 </head>
 <body>
 <main class="lista admin">
   <div class="admin-sus"><h1>Admin</h1><p id="legaturi" hidden><a href="./" target="_blank" rel="noopener">Vezi site-ul</a> <button class="ca-link" id="iesi" type="button">Deconectează-te</button></p></div>
-  <p id="mesaj" role="status" hidden></p>
+  <p id="mesaj" class="mesaj" role="status" hidden></p>
 
   <form id="intrare">
     <section class="cutie">
@@ -32,7 +32,8 @@
       <h2>2. Intră</h2>
       <label for="cheie">Lipește cheia aici <input id="cheie" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label>
       <label class="bifa"><input id="tine" type="checkbox"> Ține-mă minte pe acest dispozitiv</label>
-      <button class="buton" type="submit">Intră</button>
+      <button class="buton" type="submit" id="buton-intra">Intră</button>
+      <p id="mesaj-intrare" class="mesaj" role="status" hidden></p>
       <p class="nota">Cheia pleacă doar către GitHub. Nu o trimite nimănui.</p>
     </section>
   </form>

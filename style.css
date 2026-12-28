@@ -105,8 +105,8 @@ button,input{font:inherit}
 .nota{font-weight:400;font-size:1rem}
 .admin .bifa{font-weight:400}.bifa input{width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:.4em}
 .admin button.buton{cursor:pointer}.admin .buton:disabled{opacity:.55;cursor:default}
-#mesaj{background:#fff6c9;color:var(--cerneala);border:3px solid var(--cerneala);padding:.7em 1em;font-weight:700}
-#mesaj.rau{background:#ffd3cc}
+.mesaj{background:#fff6c9;color:var(--cerneala);border:3px solid var(--cerneala);padding:.7em 1em;font-weight:700}
+.mesaj.rau{background:#ffd3cc}
 .sapt{display:flex;align-items:center;gap:.7rem;margin:.9rem 0 1.2rem}
 .admin .toti .nume{padding-bottom:.35rem}
 .sapt button,.unelte button,.mic-buton{min-width:2.75rem;min-height:2.75rem;padding:.2rem .7rem;background:#fff;color:var(--cerneala);border:2px solid var(--cerneala);font-weight:700;cursor:pointer}

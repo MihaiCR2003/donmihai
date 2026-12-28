@@ -4,7 +4,12 @@
   var FISIER = "donatii.js", repo = "MihaiCR2003/donmihai", cheie = "", sha = "", date = null, schimbat = false;
   var acum = new Date(), luni = new Date(acum.getFullYear(), acum.getMonth(), acum.getDate() - (acum.getDay() + 6) % 7);
 
-  function mesaj(t, rau) { $("mesaj").textContent = t; $("mesaj").className = rau ? "rau" : ""; $("mesaj").hidden = !t; }
+  // Până intri, mesajul stă lângă butonul „Intră”; după aceea, sus
+  function mesaj(t, rau) {
+    var m = $($("panou").hidden ? "mesaj-intrare" : "mesaj");
+    $("mesaj").hidden = $("mesaj-intrare").hidden = true;
+    m.textContent = t; m.className = "mesaj" + (rau ? " rau" : ""); m.hidden = !t;
+  }
   function k(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function zi(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
   function scurt(d) { return d.toLocaleDateString("ro-RO", { day: "numeric", month: "long" }); }
@@ -98,14 +103,17 @@
       $("rev").value = date.revolut || ""; $("ind").value = date.indiciu || ""; litere();
       return episoade();
     }).then(function () {
-      $("intrare").hidden = true; $("panou").hidden = $("legaturi").hidden = false; mesaj(""); $("stare").textContent = "Totul e salvat"; deseneaza();
-    }).catch(function (e) { if (e.cod === 401) uita(); mesaj(e.message, true); $("mesaj").scrollIntoView({ block: "center" }); });
+      mesaj(""); $("intrare").hidden = true; $("panou").hidden = $("legaturi").hidden = false; $("stare").textContent = "Totul e salvat"; deseneaza();
+    }).catch(function (e) { $("buton-intra").disabled = false; if (e.cod === 401) uita(); mesaj(e.message, true); $("mesaj-intrare").scrollIntoView({ block: "center" }); });
   }
   function uita() { [sessionStorage, localStorage].forEach(function (s) { try { s.removeItem("dm-admin"); } catch (e) {} }); cheie = ""; $("cheie").value = ""; }
 
   $("intrare").onsubmit = function (e) {
     e.preventDefault();
-    cheie = $("cheie").value.trim();
+    // la copiere pe telefon se prind uneori spații, rânduri noi sau alt text
+    var brut = $("cheie").value.replace(/[\s\u200b-\u200d\u2060\ufeff]/g, ""), gasit = /(github_pat_|gh[a-z]_)[A-Za-z0-9_]+/.exec(brut);
+    if (!gasit) { mesaj("Asta nu pare o cheie. Cheia începe cu github_pat_. Copiaz-o din nou de pe GitHub.", true); return; }
+    cheie = gasit[0]; $("buton-intra").disabled = true;
     try { ($("tine").checked ? localStorage : sessionStorage).setItem("dm-admin", JSON.stringify([repo, cheie])); } catch (x) {}
     intra();
   };
