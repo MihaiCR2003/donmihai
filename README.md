@@ -24,11 +24,11 @@ Aici adaugi numele și linkul Revolut. Te conectezi cu o cheie GitHub, nu cu par
 2. Repository access: **Only select repositories** → alege doar repository-ul site-ului.
 3. Permissions → Repository permissions → **Contents: Read and write**. Nimic altceva.
 4. Alege o dată de expirare, generează cheia și copiaz-o. GitHub o arată o singură dată.
-5. Deschide mihaicr.ro/admin.html, scrie repository-ul (de exemplu `MihaiCR2003/donmihai`) și lipește cheia.
+5. Deschide mihaicr.ro/admin.html și lipește cheia.
 
 Cheia nu se trimite nimănui și nu se pune în fișierele site-ului. Dacă o pierzi sau crezi că a văzut-o cineva, șterge-o din aceeași pagină GitHub și fă alta.
 
-Datele stau în `donatii.js`. Săptămânile vechi rămân acolo, altfel dispar numele din `sustinatori.html`.
+Datele stau în `donatii.js`: pentru fiecare săptămână, `{ "nume": …, "suma": … }`. Sumele aceluiași nume se adună singure. Săptămânile vechi rămân acolo, altfel dispar numele din `sustinatori.html`.
 
 ## Cartea (carte.html)
 Fiecare episod are o pagină în `carte.html` și o imagine în folderul `carte`. Din admin alegi până la ce episod se vede, ca să nu strici surpriza, și scrii indiciul săptămânii.

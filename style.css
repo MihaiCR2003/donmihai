@@ -289,3 +289,10 @@ h1{font-size:clamp(3.2rem,16.5vw,5.6rem)}
 .salvare{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.2rem;padding:.8rem 0 max(.8rem,env(safe-area-inset-bottom));background:var(--visin);border-top:3px solid var(--cerneala)}
 .salvare span{font-weight:700}.salvare .buton{flex:none}
 @media (max-width:560px){#adauga{grid-template-columns:minmax(0,1fr) auto}#adauga label:first-child{grid-column:1/-1}.cutie{padding:1.1rem 1rem}}
+
+/* Sumele din carnet */
+.suma{font-family:Caveat,'Segoe Print',cursive;font-weight:700;color:#1d2f6f;font-size:clamp(1.7rem,2.6vw,2.2rem);line-height:1;white-space:nowrap}
+.randuri li:has(.suma){grid-template-columns:4.6rem minmax(0,1fr) auto}.randuri .suma{padding:0 1.2rem .5rem 0}
+.toti li .luna{margin-left:auto}.toti li .suma{min-width:5rem;text-align:right}
+.toti .nume{flex:1 1 9rem}
+@media (max-width:560px){.toti .nume{flex-basis:100%}.toti li .luna{margin-left:0}.toti li .suma{margin-left:auto}}

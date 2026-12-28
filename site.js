@@ -3,24 +3,39 @@
   var date = window.DON_MIHAI || {};
   var $ = function (id) { return document.getElementById(id); };
 
-  // Pagina cu toți susținătorii: fiecare nume o singură dată, cei noi primii
+  // O săptămână din carnet: fiecare om o singură dată, cu suma adunată, cea mai mare prima.
+  // Un rând poate fi doar numele sau { nume, suma }.
+  var mic = function (n) { return n.toLocaleLowerCase("ro"); };
+  var aduna = function (a, b) { return Math.round((a + b) * 100) / 100; };
+  var bani = function (x) { return x ? x.toLocaleString("ro-RO", { minimumFractionDigits: x % 1 ? 2 : 0, maximumFractionDigits: 2 }) + "\u00a0€" : ""; };
+  function saptamana(k) {
+    var l = (date.donatori || {})[k], r = [], dupa = {};
+    (Array.isArray(l) ? l : []).forEach(function (x) {
+      var n = String((x && x.nume) || (typeof x === "string" ? x : "")).trim().replace(/\s+/g, " "), v = Number(x && x.suma) || 0;
+      if (!n) return;
+      if (dupa[mic(n)]) dupa[mic(n)].suma = aduna(dupa[mic(n)].suma, v);
+      else r.push(dupa[mic(n)] = { nume: n, suma: v });
+    });
+    return r.sort(function (p, q) { return q.suma - p.suma; });
+  }
+
+  // Pagina cu toți susținătorii: fiecare nume o singură dată, cu totalul lui; cei noi primii
   if ($("toti")) {
-    var vazut = {}, toti = [];
+    var toti = [], stiut = {};
     Object.keys(date.donatori || {}).sort().forEach(function (k) {
-      (Array.isArray(date.donatori[k]) ? date.donatori[k] : []).forEach(function (n) {
-        n = String(n || "").trim();
-        var c = n.toLocaleLowerCase("ro");
-        if (!n || vazut[c]) return;
-        vazut[c] = true;
-        var p = k.split("-");
-        toti.unshift({ nume: n, luna: new Date(p[0], p[1] - 1, p[2]).toLocaleDateString("ro-RO", { month: "long", year: "numeric" }) });
+      saptamana(k).forEach(function (x) {
+        var t = stiut[mic(x.nume)], p = k.split("-");
+        if (!t) toti.push(t = stiut[mic(x.nume)] = { nume: x.nume, suma: 0, luna: new Date(p[0], p[1] - 1, p[2]).toLocaleDateString("ro-RO", { month: "long", year: "numeric" }) });
+        t.suma = aduna(t.suma, x.suma); t.ultima = k;
       });
     });
+    toti.sort(function (p, q) { return p.ultima < q.ultima ? 1 : p.ultima > q.ultima ? -1 : q.suma - p.suma; });
     toti.forEach(function (t) {
       var li = document.createElement("li"), a = document.createElement("span"), b = document.createElement("span");
       a.className = "nume"; a.textContent = t.nume;
       b.className = "luna"; b.textContent = "din " + t.luna;
-      li.appendChild(a); li.appendChild(b); $("toti").appendChild(li);
+      var c = document.createElement("strong"); c.className = "suma"; c.textContent = bani(t.suma);
+      li.appendChild(a); li.appendChild(b); li.appendChild(c); $("toti").appendChild(li);
     });
     if (toti.length) {
       $("gol").hidden = true; $("toti").hidden = false;
@@ -49,21 +64,19 @@
     return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
   };
   var text = function (d) { return d.toLocaleDateString("ro-RO", { day: "numeric", month: "long" }); };
-  var lista = function (d) {
-    var l = (date.donatori || {})[cheie(d)];
-    return Array.isArray(l) ? l.filter(Boolean).slice(0, 3) : [];
-  };
+  var lista = function (d) { return saptamana(cheie(d)).slice(0, 3); };
 
   $("saptamana").textContent = text(luni) + " – " + text(zile(luni, 6));
   var locuri = $("top").querySelectorAll(".nume");
-  lista(luni).forEach(function (n, i) {
-    locuri[i].textContent = n;
+  lista(luni).forEach(function (x, i) {
+    locuri[i].textContent = x.nume;
+    if (x.suma) { var c = document.createElement("strong"); c.className = "suma"; c.textContent = bani(x.suma); locuri[i].parentNode.appendChild(c); }
     locuri[i].classList.remove("liber");
   });
 
   var trecut = lista(zile(luni, -7));
   if (trecut.length) {
-    $("trecut-nume").textContent = trecut.join(", ");
+    $("trecut-nume").textContent = trecut.map(function (x) { return x.nume + (x.suma ? " (" + bani(x.suma) + ")" : ""); }).join(", ");
     $("trecut").hidden = false;
   }
 })();

@@ -8,8 +8,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>Admin | Don Mihai</title>
 <link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="style.css?v=3">
-<script src="admin.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="admin.js?v=4" defer></script>
 </head>
 <body>
 <main class="lista admin">
@@ -43,11 +43,12 @@
       <h2>Susținătorii săptămânii</h2>
       <p class="sapt"><button type="button" id="inapoi" aria-label="Săptămâna dinainte">‹</button> <strong id="sapt" aria-live="polite"></strong> <button type="button" id="inainte" aria-label="Săptămâna următoare">›</button></p>
       <form id="adauga">
-        <label for="nou">Nume <input id="nou" maxlength="30" autocomplete="off" required></label>
-        <label for="suma">Suma în € <input id="suma" inputmode="decimal" autocomplete="off" maxlength="8"></label>
+        <label for="nou">Nume <input id="nou" list="stiute" maxlength="30" autocomplete="off" required></label>
+        <label for="suma">Suma în € <input id="suma" inputmode="decimal" autocomplete="off" maxlength="8" required></label>
         <button type="submit" class="mic-buton">Adaugă</button>
       </form>
-      <p class="nota">Cu suma scrisă, numele se așază singur la locul lui. Suma rămâne doar pe acest dispozitiv și nu apare pe site.</p>
+      <datalist id="stiute"></datalist>
+      <p class="nota">Scrie doar donația nouă. Dacă omul e deja în listă, suma se adună singură. Numele și suma apar pe site.</p>
       <p id="gol">Niciun nume în săptămâna asta.</p>
       <ol id="nume" class="admin-nume"></ol>
     </section>
