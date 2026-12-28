@@ -5,8 +5,10 @@ window.DON_MIHAI = {
   "cartePana": 24,
   "donatori": {
     "2026-12-28": [
-      "dimitri candimir",
-      "marcel ciolacu"
+      {
+        "nume": "Mitrica",
+        "suma": 50
+      }
     ]
   }
 };
