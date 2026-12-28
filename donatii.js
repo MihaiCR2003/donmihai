@@ -7,7 +7,7 @@ window.DON_MIHAI = {
     "2026-12-28": [
       {
         "nume": "Mitrica",
-        "suma": 50
+        "suma": 55.5
       }
     ]
   }
