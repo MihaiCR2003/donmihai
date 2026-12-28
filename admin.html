@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Admin | Don Mihai</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+<script src="admin.js" defer></script>
+</head>
+<body>
+<main class="lista admin">
+  <h1>Carnetul, pe dinăuntru</h1>
+  <p id="mesaj" role="status" hidden></p>
+
+  <form id="intrare">
+    <p>Conectează-te cu cheia ta de GitHub. Cheia pleacă doar către GitHub.</p>
+    <label for="repo">Repository <input id="repo" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="MihaiCR2003/donmihai"></label>
+    <label for="cheie">Cheia GitHub <input id="cheie" type="password" required autocomplete="off"></label>
+    <label class="bifa"><input id="tine" type="checkbox"> Ține-mă conectat pe acest dispozitiv</label>
+    <button class="buton" type="submit">Conectează-te</button>
+  </form>
+
+  <div id="panou" hidden>
+    <div class="carnet">
+      <h2 class="carnet-titlu">Săptămâna</h2>
+      <p class="sapt"><button type="button" id="inapoi" aria-label="Săptămâna dinainte">‹</button> <strong id="sapt"></strong> <button type="button" id="inainte" aria-label="Săptămâna următoare">›</button></p>
+      <p id="gol">Niciun nume în săptămâna asta.</p>
+      <ol id="nume" class="toti"></ol>
+      <form id="adauga">
+        <label for="nou">Nume sau poreclă <input id="nou" maxlength="30" autocomplete="off" required></label>
+        <button type="submit" class="mic-buton">Adaugă</button>
+      </form>
+      <p>Pune-i în ordinea sumei. Primii trei intră în top.</p>
+    </div>
+    <label class="revolut-camp" for="rev">Numele din linkul revolut.me <input id="rev" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="numeletau"></label>
+    <label for="ind">Indiciul săptămânii <textarea id="ind" rows="3" maxlength="220"></textarea></label>
+    <label for="pana">Cartea arată până la episodul <input id="pana" type="number" min="1" max="999" inputmode="numeric"> <span class="nota">Numărat de la început: sezonul 2, ep. 5 înseamnă 25.</span></label>
+    <p class="butoane"><button class="buton" id="salveaza" type="button" disabled>Salvează pe site</button> <button class="ca-link" id="iesi" type="button">Deconectează-te</button></p>
+  </div>
+</main>
+</body>
+</html>

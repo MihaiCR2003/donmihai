@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Don Mihai: serialul mafiot în care voi alegeți ce urmează</title>
+<meta name="description" content="Don Mihai este un serial mafiot desenat, în limba română, în care publicul votează povestea. Vezi episoadele, votează și intră în carnetul familiei.">
+<link rel="canonical" href="https://mihaicr.ro/">
+<meta name="theme-color" content="#3b0d12">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:title" content="Don Mihai: serialul mafiot în care voi alegeți ce urmează">
+<meta property="og:description" content="Vezi episoadele, votează povestea și intră în carnetul familiei.">
+<meta property="og:url" content="https://mihaicr.ro/">
+<meta property="og:image" content="https://mihaicr.ro/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Don Mihai, cu șapcă și palton negru, sprijinit de masa lungă">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/bevan-ro-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="donatii.js" defer></script>
+<script src="site.js" defer></script>
+<script src="miscare.js" defer></script>
+</head>
+<body>
+<a class="sari" href="#continut">Sari la conținut</a>
+
+<button type="button" id="sunet" class="sunet" aria-pressed="false" hidden>
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path class="unde" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="taiat" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <span id="sunet-text">Pornește sunetul</span>
+</button>
+
+<header class="bara">
+  <a class="marca" href="./">Don Mihai</a>
+  <nav aria-label="Meniu"><a href="carte.html">Cartea</a><a href="sustinatori.html">Susținătorii</a></nav>
+  <form role="search" action="carte.html" class="cauta"><label class="ascuns" for="q">Caută în carte</label><input id="q" name="q" type="search" placeholder="Caută în carte" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="Caută"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></form>
+</header>
+
+<main id="continut">
+<section class="intro">
+  <div class="intro-foto" id="intro-foto">
+    <img class="fundal" src="img/intro-bg-768.webp" srcset="img/intro-bg-480.webp 480w, img/intro-bg-768.webp 768w" sizes="(min-width:820px) 52vw, 100vw" width="768" height="1376" alt="">
+    <img class="om" src="img/intro-fg-768.webp" srcset="img/intro-fg-480.webp 480w, img/intro-fg-768.webp 768w" sizes="(min-width:820px) 52vw, 100vw" width="768" height="1376" fetchpriority="high" alt="Don Mihai, cu șapcă neagră și cicatrice la ochi, sprijinit cu mâinile de masă, privește spre tine">
+  </div>
+  <div class="intro-text">
+    <h1>Don Mihai</h1>
+    <p class="mare">Un serial mafiot desenat, în care voi alegeți ce urmează.</p>
+    <p class="butoane">
+      <a class="buton" href="#sustine">Intră în familie</a>
+      <a class="legatura" href="carte.html">Răsfoiește cartea</a>
+    </p>
+  </div>
+</section>
+
+<section class="sustine" id="sustine" aria-labelledby="t-sustine">
+  <div class="sustine-text">
+    <h2 id="t-sustine">Intră în carnetul familiei</h2>
+    <p>În lumea lui Don Mihai, cine pune umărul nu e uitat. Numele lui se trece în carnet.</p>
+    <p>Fiecare episod pornește de la o foaie goală: scenariu, desene, voci, montaj. Dacă îți place povestea, poți fi și tu parte din episodul următor, cu numele pe ecran.</p>
+
+    <h3>Cum ajunge numele tău pe ecran</h3>
+    <ol>
+      <li>Susții serialul pe Revolut, cu cât vrei tu.</li>
+      <li>La mesaj scrii <strong>Don Mihai</strong> și numele sau porecla pe care vrei să apară.</li>
+      <li>Primii trei susținători ai săptămânii, după sumă, apar la finalul videoclipului și în carnetul de aici. Toate numele rămân în <a href="sustinatori.html">lista susținătorilor</a>.</li>
+    </ol>
+    <p>Preferi să rămâi în umbră? Nu scrie niciun nume la mesaj.</p>
+    <p class="doneaza"><a class="buton" id="revolut" hidden rel="noopener">Susține pe Revolut</a><span id="revolut-lipsa" class="curand">Linkul de Revolut va fi pus aici în curând.</span></p>
+    <p class="mic">Susținerea e o donație de bunăvoie pentru producția videoclipurilor. Nu cumperi nimic cu ea și nu schimbă voturile din serial: acolo fiecare vot contează la fel. Dacă ai sub 18 ani, întreabă întâi un părinte.</p>
+  </div>
+
+  <div class="carnet" aria-labelledby="t-carnet">
+    <h3 id="t-carnet">Carnetul familiei</h3>
+    <p class="carnet-sapt">Săptămâna <span id="saptamana">aceasta</span></p>
+    <ol id="top" class="randuri">
+      <li><span class="loc">1</span><span class="nume liber">loc liber</span></li>
+      <li><span class="loc">2</span><span class="nume liber">loc liber</span></li>
+      <li><span class="loc">3</span><span class="nume liber">loc liber</span></li>
+    </ol>
+    <p class="carnet-jos">Se închide duminică, la miezul nopții.</p>
+    <div id="trecut" hidden>
+      <h4>Săptămâna trecută</h4>
+      <p id="trecut-nume" class="scris"></p>
+    </div>
+    <p class="carnet-toti"><a href="sustinatori.html">Vezi toți susținătorii</a></p>
+  </div>
+</section>
+
+<section class="poveste" id="poveste" aria-labelledby="t-poveste">
+  <h2 id="t-poveste">Povestea până acum</h2>
+  <div class="plansa">
+    <figure class="c1"><img loading="lazy" src="img/masa-768.webp" srcset="img/masa-480.webp 480w, img/masa-768.webp 768w" sizes="(min-width:820px) 40vw, 100vw" width="768" height="880" alt="Don Varga și capii familiei la masa lungă, cu Mihai în picioare lângă ei"><figcaption>Tatăl lui Mihai nu i-a plătit taxa lui Don Varga. Atelierul a ars.</figcaption></figure>
+    <figure class="c2"><img loading="lazy" src="img/arestare-768.webp" srcset="img/arestare-480.webp 480w, img/arestare-768.webp 768w" sizes="(min-width:820px) 33vw, 100vw" width="768" height="895" alt="Florin îl duce pe Don Varga la mașina de poliție, prin ploaie"><figcaption>După douăzeci de episoade, Varga pleacă în cătușe. Mihai îi ia scaunul.</figcaption></figure>
+    <figure class="c3"><img loading="lazy" src="img/umbra-768.webp" srcset="img/umbra-480.webp 480w, img/umbra-768.webp 768w" sizes="(min-width:820px) 27vw, 100vw" width="768" height="1032" alt="Umbra unui bărbat cu pălărie pe un zid de cărămidă, noaptea"><figcaption>Dar cineva îl urmărea deja, din umbră.</figcaption></figure>
+    <figure class="c4"><img loading="lazy" src="img/radu-756.webp" srcset="img/radu-480.webp 480w, img/radu-756.webp 756w" sizes="(min-width:820px) 40vw, 100vw" width="756" height="807" alt="Radu Stan, cu pălărie, cicatrice și lanț de argint"><figcaption>Radu Stan. Cum arată el s-a hotărât în comentarii.</figcaption></figure>
+    <figure class="c5"><img loading="lazy" src="img/fata-in-fata-756.webp" srcset="img/fata-in-fata-480.webp 480w, img/fata-in-fata-756.webp 756w" sizes="(min-width:820px) 60vw, 100vw" width="756" height="726" alt="Radu Stan și Don Mihai, față în față la masă"><figcaption>Acum vrea orașul înapoi. Ce face Don Mihai? Asta votați voi.</figcaption></figure>
+  </div>
+</section>
+
+<section class="familia" aria-labelledby="t-familia">
+  <h2 id="t-familia">Cine e cine</h2>
+  <p class="indiciu" id="indiciu" hidden>Atinge un personaj și îți răspunde cu vocea lui din serial.</p>
+  <ul class="oameni">
+    <li><button type="button" class="portret" data-voce="mihai" aria-expanded="false" aria-label="Ascultă o replică de la Don Mihai"><img loading="lazy" src="img/p-mihai-420.webp" width="420" height="448" alt=""></button><p class="replica" role="status" data-replica="„Tata a murit din cauza taxei. La mine nu o mai plătește nimeni.”" hidden></p><h3>Don Mihai</h3><p>Are 21 de ani și scaunul lui Varga. Nu mai lasă pe nimeni să plătească taxa.</p></li>
+    <li><button type="button" class="portret" data-voce="boris" aria-expanded="false" aria-label="Ascultă o replică de la Boris"><img loading="lazy" src="img/p-boris-420.webp" width="420" height="452" alt=""></button><p class="replica" role="status" data-replica="„E o capcană. Merg cu tine.”" hidden></p><h3>Boris</h3><p>El i-a făcut cicatricea. Acum îi păzește spatele.</p></li>
+    <li><button type="button" class="portret" data-voce="florin" aria-expanded="false" aria-label="Ascultă o replică de la Florin"><img loading="lazy" src="img/p-florin-420.webp" width="420" height="451" alt=""></button><p class="replica" role="status" data-replica="„Avem poza. Hârtia arde, poza rămâne.”" hidden></p><h3>Florin</h3><p>Unchiul, fost ofițer. Personaj propus de un urmăritor.</p></li>
+    <li><button type="button" class="portret" data-voce="nico" aria-expanded="false" aria-label="Ascultă o replică de la Nico"><img loading="lazy" src="img/p-nico-420.webp" width="420" height="451" alt=""></button><p class="replica" role="status" data-replica="„Le e frică. Oamenii lui vin noaptea.”" hidden></p><h3>Nico</h3><p>Contabilul. Știe unde a ajuns fiecare leu.</p></li>
+    <li><button type="button" class="portret" data-voce="vlad" aria-expanded="false" aria-label="Ascultă o replică de la Vlad"><img loading="lazy" src="img/p-vlad-315.webp" width="315" height="338" alt=""></button><p class="replica" role="status" data-replica="„Eu rămân. Dar nu-mi cere să am încredere în el.”" hidden></p><h3>Vlad</h3><p>Șoferul. Vorbește puțin și conduce repede.</p></li>
+    <li><button type="button" class="portret" data-voce="radu" aria-expanded="false" aria-label="Ascultă o replică de la Radu Stan"><img loading="lazy" src="img/p-radu-420.webp" width="420" height="454" alt=""></button><p class="replica" role="status" data-replica="„Tatăl tău mi l-a dat mie. Cu o zi înainte de foc.”" hidden></p><h3>Radu Stan</h3><p>Dușmanul din sezonul 2. Știe mai multe decât ar trebui.</p></li>
+  </ul>
+</section>
+
+<section class="urmareste" aria-labelledby="t-urmareste">
+  <div class="carte-invit">
+    <div>
+      <h2 id="t-urmareste">Toată povestea, într-o carte</h2>
+      <p>Don Mihai își scrie singur povestea: câte o pagină pentru fiecare episod, de la noaptea focului până azi.</p>
+      <p class="butoane"><a class="buton" href="carte.html">Deschide cartea</a></p>
+    </div>
+    <div class="bilet" id="bilet" hidden><h3>Indiciul săptămânii</h3><p class="scris" id="indiciu-text"></p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><a href="carte.html">Cartea</a>, <a href="sustinatori.html">toți susținătorii</a>, <a href="https://www.youtube.com/@DonMihai" rel="noopener">canalul de YouTube</a></p>
+  <p>Don Mihai este o poveste inventată. Imaginile și vocile sunt generate cu AI.</p>
+  <details>
+    <summary>Contact și confidențialitate</summary>
+    <p id="contact">Pentru întrebări, scrie un mesaj pe Instagram, la <a href="https://www.instagram.com/suntd.m/" rel="noopener">@suntd.m</a>.</p>
+    <p>Site-ul nu folosește cookie-uri și nu urmărește vizitatorii. Este găzduit de GitHub Pages, care poate înregistra adresa IP din motive de securitate. Linkurile către Revolut, Instagram și YouTube te duc pe site-urile lor, unde se aplică regulile lor.</p>
+    <p>Dacă apari în carnet sau în lista susținătorilor și vrei să fii scos, trimite un mesaj și numele se șterge.</p>
+    <p>Proiect independent, fără legătură oficială cu Revolut, Anthropic, Instagram sau YouTube.</p>
+  </details>
+</footer>
+</body>
+</html>
