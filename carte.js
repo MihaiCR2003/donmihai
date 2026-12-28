@@ -27,10 +27,13 @@
     });
     return [st, dr];
   }
+  // „mi-a” și „s-a” rămân întregi, nu se rup la capăt de rând
+  function legat(e) { var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) n.nodeValue = n.nodeValue.replace(/(\S)-(?=\S)/g, "$1-\u2060"); }
   function episod(a) {
     var st = el("div", "fata poza"), dr = el("div", "fata text");
     var f = a.querySelector("figure").cloneNode(true); f.querySelector("img").loading = "eager";
     st.appendChild(f); dr.appendChild(a.querySelector(".scrisa").cloneNode(true));
+    legat(st); legat(dr);
     return [st, dr];
   }
   function indiciu() {

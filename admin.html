@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>Admin | Don Mihai</title>
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
@@ -13,33 +13,58 @@
 </head>
 <body>
 <main class="lista admin">
-  <h1>Carnetul, pe dinăuntru</h1>
+  <div class="admin-sus"><h1>Admin</h1><p id="legaturi" hidden><a href="./" target="_blank" rel="noopener">Vezi site-ul</a> <button class="ca-link" id="iesi" type="button">Deconectează-te</button></p></div>
   <p id="mesaj" role="status" hidden></p>
 
   <form id="intrare">
-    <p>Conectează-te cu cheia ta de GitHub. Cheia pleacă doar către GitHub.</p>
-    <label for="repo">Repository <input id="repo" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="MihaiCR2003/donmihai"></label>
-    <label for="cheie">Cheia GitHub <input id="cheie" type="password" required autocomplete="off"></label>
-    <label class="bifa"><input id="tine" type="checkbox"> Ține-mă conectat pe acest dispozitiv</label>
-    <button class="buton" type="submit">Conectează-te</button>
+    <section class="cutie">
+      <h2>1. Fă-ți cheia</h2>
+      <p>O faci o dată la 90 de zile. Dacă o ai deja, sari la pasul 2.</p>
+      <p><a class="buton" id="fa-cheia" target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Admin%20Don%20Mihai&amp;description=Pagina%20de%20admin%20mihaicr.ro&amp;target_name=MihaiCR2003&amp;expires_in=90&amp;contents=write">Deschide GitHub</a></p>
+      <p>Formularul vine aproape completat. Acolo faci doar atât:</p>
+      <ol class="pasi">
+        <li>La <strong>Repository access</strong> alegi <strong>Only select repositories</strong>, apoi <strong>donmihai</strong>.</li>
+        <li>Verifici că la <strong>Contents</strong> scrie <strong>Read and write</strong>.</li>
+        <li>Apeși <strong>Generate token</strong> și copiezi cheia. Se vede o singură dată.</li>
+      </ol>
+    </section>
+    <section class="cutie">
+      <h2>2. Intră</h2>
+      <label for="cheie">Lipește cheia aici <input id="cheie" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label>
+      <label class="bifa"><input id="tine" type="checkbox"> Ține-mă minte pe acest dispozitiv</label>
+      <button class="buton" type="submit">Intră</button>
+      <p class="nota">Cheia pleacă doar către GitHub. Nu o trimite nimănui.</p>
+    </section>
   </form>
 
   <div id="panou" hidden>
-    <div class="carnet">
-      <h2 class="carnet-titlu">Săptămâna</h2>
-      <p class="sapt"><button type="button" id="inapoi" aria-label="Săptămâna dinainte">‹</button> <strong id="sapt"></strong> <button type="button" id="inainte" aria-label="Săptămâna următoare">›</button></p>
-      <p id="gol">Niciun nume în săptămâna asta.</p>
-      <ol id="nume" class="toti"></ol>
+    <section class="cutie">
+      <h2>Susținătorii săptămânii</h2>
+      <p class="sapt"><button type="button" id="inapoi" aria-label="Săptămâna dinainte">‹</button> <strong id="sapt" aria-live="polite"></strong> <button type="button" id="inainte" aria-label="Săptămâna următoare">›</button></p>
       <form id="adauga">
-        <label for="nou">Nume sau poreclă <input id="nou" maxlength="30" autocomplete="off" required></label>
+        <label for="nou">Nume <input id="nou" maxlength="30" autocomplete="off" required></label>
+        <label for="suma">Suma în € <input id="suma" inputmode="decimal" autocomplete="off" maxlength="8"></label>
         <button type="submit" class="mic-buton">Adaugă</button>
       </form>
-      <p>Pune-i în ordinea sumei. Primii trei intră în top.</p>
-    </div>
-    <label class="revolut-camp" for="rev">Numele din linkul revolut.me <input id="rev" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="numeletau"></label>
-    <label for="ind">Indiciul săptămânii <textarea id="ind" rows="3" maxlength="220"></textarea></label>
-    <label for="pana">Cartea arată până la episodul <input id="pana" type="number" min="1" max="999" inputmode="numeric"> <span class="nota">Numărat de la început: sezonul 2, ep. 5 înseamnă 25.</span></label>
-    <p class="butoane"><button class="buton" id="salveaza" type="button" disabled>Salvează pe site</button> <button class="ca-link" id="iesi" type="button">Deconectează-te</button></p>
+      <p class="nota">Cu suma scrisă, numele se așază singur la locul lui. Suma rămâne doar pe acest dispozitiv și nu apare pe site.</p>
+      <p id="gol">Niciun nume în săptămâna asta.</p>
+      <ol id="nume" class="admin-nume"></ol>
+    </section>
+    <section class="cutie">
+      <h2><label for="ind">Indiciul săptămânii</label></h2>
+      <textarea id="ind" rows="3" maxlength="220"></textarea>
+      <p class="nota"><span id="cate-litere"></span> din 220 de caractere</p>
+    </section>
+    <section class="cutie">
+      <h2><label for="pana">Ultimul episod postat</label></h2>
+      <select id="pana"></select>
+      <p class="nota">Cartea se oprește la episodul ales, ca nimeni să nu citească înainte.</p>
+    </section>
+    <details class="cutie">
+      <summary>Linkul de Revolut</summary>
+      <label for="rev">revolut.me/ <input id="rev" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="numeletau"></label>
+    </details>
+    <div class="salvare"><span id="stare" role="status"></span><button class="buton" id="salveaza" type="button" disabled>Salvează pe site</button></div>
   </div>
 </main>
 </body>

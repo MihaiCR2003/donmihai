@@ -44,6 +44,7 @@
   function comuta() {
     pregateste(); pornit = !pornit;
     buton.setAttribute("aria-pressed", pornit); $("sunet-text").textContent = pornit ? "Oprește sunetul" : "Pornește sunetul";
+    try { localStorage.setItem("dm-sunet", pornit ? "1" : "0"); } catch (e) {} // cartea ține minte alegerea
     if (pornit) {
       if (!muzica) {
         muzica = new Audio("sunet/muzica.mp3"); muzica.loop = true; ctx.createMediaElementSource(muzica).connect(gMuz);
@@ -61,6 +62,9 @@
     buton.hidden = false; buton.addEventListener("click", comuta);
     document.addEventListener("visibilitychange", function () { if (!ctx) return; if (document.hidden) { if (muzica) muzica.pause(); ctx.suspend(); } else { ctx.resume(); if (pornit) muzica.play(); } });
   }
+
+  // Cartea continuă piesa de unde a rămas aici
+  addEventListener("pagehide", function () { try { if (pornit && muzica) sessionStorage.setItem("dm-muzica", muzica.currentTime || 0); } catch (e) {} });
 
   // Personajele răspund când le atingi
   var portrete = [].slice.call(document.querySelectorAll(".portret"));

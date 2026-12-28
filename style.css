@@ -251,3 +251,41 @@ h1{font-size:clamp(3.2rem,16.5vw,5.6rem)}
 }
 @media (max-width:560px){.oameni{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Muzica din carte */
+.butoane-carte .sunet{position:static;padding:.4rem 1rem .4rem .8rem;background:var(--os)}
+.butoane-carte .sunet[aria-pressed=true]{background:var(--galben)}
+@media (max-width:819px){.butoane-carte .sunet{padding:.4rem .6rem}.butoane-carte .sunet span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+#pagina{white-space:nowrap}
+@media (max-width:819px){.butoane-carte{flex-wrap:wrap;justify-content:space-between;row-gap:.35rem}#pagina{order:-1;flex:1 0 100%}}
+@media (max-width:359px){.butoane-carte button{padding:.4rem .55rem}.butoane-carte{gap:.35rem}}
+
+/* Povestea din carte, scrisă de mână */
+.intamplat,.unde-e,.scrisa dt,.scrisa dd,.vot,.cuprins ol{font-family:Caveat,'Segoe Print',cursive;color:#1b2550}
+.intamplat{font-size:1.72rem;font-weight:500;line-height:1.2;margin:0 0 .8rem}
+.unde-e{font-size:1.45rem;font-weight:500;line-height:1.1}
+.scrisa dt{font-size:1.3rem;font-weight:500;line-height:1.1}.scrisa dd{font-size:1.6rem;font-weight:700;line-height:1.1}
+.vot{font-size:1.5rem;font-weight:600;line-height:1.15}
+.cuprins ol{font-size:1.45rem;font-weight:600;line-height:1.12}.cuprins a{color:inherit}
+@media (max-width:819px){.intamplat{font-size:1.62rem;line-height:1.22}}
+@media (min-width:820px) and (max-width:1100px){.fata.text{padding:1.3rem 1.4rem 1rem 1.9rem}.intamplat{font-size:1.4rem}.vot{font-size:1.3rem}.scrisa h2{margin-bottom:.5rem}.fata.cuprins{padding:1rem 1rem .6rem 1.8rem}}
+@media (min-width:820px) and (max-height:820px){.fata.text{padding-top:1.4rem;padding-bottom:1rem}.scrisa h2{margin-bottom:.6rem}}
+
+/* Pagina de admin */
+.lista.admin{max-width:46rem;margin:0 auto;padding-top:1.5rem}
+.admin-sus{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem 1.5rem}
+.admin-sus h1{font-size:2.4rem;margin:.4rem 0}.admin-sus p{margin:0;display:flex;align-items:center;gap:1.2rem}.admin-sus a{color:inherit}
+.cutie{background:var(--registru);color:var(--cerneala);border:4px solid var(--cerneala);padding:1.3rem 1.4rem;margin:1.2rem 0 0}
+.cutie h2{font-size:1.5rem;margin:0 0 .7rem}.cutie p{margin:.6rem 0}.admin .cutie h2 label{font:inherit;margin:0;max-width:none}
+.pasi{margin:.6rem 0 0;padding-left:1.4rem}.pasi li{margin:.45rem 0}
+.cutie summary{font-weight:700;cursor:pointer}.cutie details[open] summary,.cutie[open] summary{margin-bottom:1rem}
+.cutie .sapt{margin:0 0 1rem;justify-content:space-between}.sapt strong{text-align:center}
+#adauga{display:grid;grid-template-columns:minmax(0,1fr) 8rem auto;gap:.8rem;align-items:end}#adauga label{margin:0}#adauga .mic-buton{min-height:3.1rem}
+.admin select{display:block;width:100%;padding:.65em .7em;font:inherit;background:#fff;color:var(--cerneala);border:3px solid var(--cerneala);border-radius:0}
+.admin-nume{list-style:none;margin:1rem 0 0;padding:0;border-top:2px solid var(--linie)}
+.admin-nume li{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.6rem 0;border-bottom:2px solid var(--linie)}
+.cine{min-width:0;overflow-wrap:anywhere;font-weight:700;font-size:1.2rem}.cine small{display:block;font-weight:400;font-size:1rem;color:#3c4a40}
+.admin .unelte{display:flex;gap:.35rem;flex:none}.unelte button:disabled{opacity:.3}
+.salvare{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.2rem;padding:.8rem 0 max(.8rem,env(safe-area-inset-bottom));background:var(--visin);border-top:3px solid var(--cerneala)}
+.salvare span{font-weight:700}.salvare .buton{flex:none}
+@media (max-width:560px){#adauga{grid-template-columns:minmax(0,1fr) auto}#adauga label:first-child{grid-column:1/-1}.cutie{padding:1.1rem 1rem}}
