@@ -44,6 +44,16 @@
     return;
   }
 
+  // Vizitele de până acum, de la GoatCounter; dacă nu răspunde, rândul rămâne ascuns
+  if (window.fetch) fetch("https://donmihai.goatcounter.com/counter/TOTAL.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    var n = Number(String(d.count).replace(/\D/g, ""));
+    if (!n) return;
+    var c = document.createElement("strong"), v = $("vizite"), z = n % 100;
+    c.textContent = n.toLocaleString("ro-RO"); v.appendChild(c);
+    v.appendChild(document.createTextNode(n === 1 ? " vizită până acum" : (z > 0 && z < 20 ? "" : " de") + " vizite până acum"));
+    v.hidden = false;
+  }).catch(function () {});
+
   // Indiciul săptămânii, scris din pagina de admin
   var ind = String(date.indiciu || "").trim();
   if (ind) { $("indiciu-text").textContent = ind; $("bilet").hidden = false; }

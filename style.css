@@ -298,3 +298,5 @@ h1{font-size:clamp(3.2rem,16.5vw,5.6rem)}
 @media (max-width:560px){.toti .nume{flex-basis:100%}.toti li .luna{margin-left:0}.toti li .suma{margin-left:auto}}
 
 .vizite dl{display:flex;gap:2.5rem;margin:0}.vizite dt{font-weight:400}.vizite dd{margin:0;font:700 2.3rem/1.1 Bevan,serif}.vizite a{color:inherit}
+
+.vizite{margin:1.6rem 0 0;font-size:1.05rem;color:#e6d0c6}.vizite strong{font-size:1.35em;color:var(--galben)}
