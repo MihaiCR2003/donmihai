@@ -1,7 +1,7 @@
 /* Se completează din pagina admin.html. */
 window.DON_MIHAI = {
   "revolut": "mihaicr23",
-  "indiciu": "Radu știa exact cât a costat brutăria. Câți oameni de la masa lui Mihai știau suma?",
+  "indiciu": "Trei genți, trei locuri. Oamenii lui Radu au venit doar la una. Cine este trădătorul?",
   "cartePana": 26,
   "donatori": {}
 };
