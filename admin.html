@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self'; connect-src 'self' https://api.github.com https://donmihai.goatcounter.com; base-uri 'none'; form-action 'none'">
 <title>Admin | Don Mihai</title>
 <link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="style.css?v=4">
-<script src="admin.js?v=4" defer></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="admin.js?v=5" defer></script>
 </head>
 <body>
 <main class="lista admin">
@@ -39,6 +39,11 @@
   </form>
 
   <div id="panou" hidden>
+    <section class="cutie vizite">
+      <h2>Vizualizări pe site</h2>
+      <dl><div><dt>În total</dt><dd id="v-total">…</dd></div><div><dt>Ultimele 7 zile</dt><dd id="v-sapt">…</dd></div></dl>
+      <p class="nota"><span id="v-nota">Cifrele pot întârzia până la patru ore.</span> <a href="https://donmihai.goatcounter.com" target="_blank" rel="noopener noreferrer">Vezi detaliile</a></p>
+    </section>
     <section class="cutie">
       <h2>Susținătorii săptămânii</h2>
       <p class="sapt"><button type="button" id="inapoi" aria-label="Săptămâna dinainte">‹</button> <strong id="sapt" aria-live="polite"></strong> <button type="button" id="inainte" aria-label="Săptămâna următoare">›</button></p>

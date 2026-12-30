@@ -96,6 +96,18 @@
     }); });
   }
 
+  // Totalul vine de la GoatCounter; dacă nu răspunde, restul paginii merge la fel
+  function vizite() {
+    [["v-total", ""], ["v-sapt", "?start=week"]].forEach(function (x) {
+      fetch("https://donmihai.goatcounter.com/counter/TOTAL.json" + x[1]).then(function (r) {
+        if (r.status === 404) return { count: "0" };
+        if (!r.ok) throw 0;
+        return r.json();
+      }).then(function (d) { $(x[0]).textContent = Number(String(d.count).replace(/\D/g, "")).toLocaleString("ro-RO"); })
+        .catch(function () { $(x[0]).textContent = "–"; $("v-nota").textContent = "Nu pot citi cifrele acum. Verifică în GoatCounter dacă e bifat „Allow adding visitor counts on your website”."; });
+    });
+  }
+
   function litere() { $("cate-litere").textContent = $("ind").value.length; }
   // Lista episoadelor vine din carte, ca să alegi după titlu
   function episoade() {
@@ -117,7 +129,7 @@
       $("rev").value = date.revolut || ""; $("ind").value = date.indiciu || ""; litere();
       return episoade();
     }).then(function () {
-      mesaj(""); $("intrare").hidden = true; $("panou").hidden = $("legaturi").hidden = false; $("stare").textContent = "Totul e salvat"; deseneaza(); if (aduse) marcheaza();
+      mesaj(""); $("intrare").hidden = true; $("panou").hidden = $("legaturi").hidden = false; $("stare").textContent = "Totul e salvat"; deseneaza(); vizite(); if (aduse) marcheaza();
     }).catch(function (e) { $("buton-intra").disabled = false; if (e.cod === 401) uita(); mesaj(e.message, true); $("mesaj-intrare").scrollIntoView({ block: "center" }); });
   }
   function uita() { [sessionStorage, localStorage].forEach(function (s) { try { s.removeItem("dm-admin"); } catch (e) {} }); cheie = ""; $("cheie").value = ""; }

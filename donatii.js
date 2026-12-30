@@ -2,6 +2,6 @@
 window.DON_MIHAI = {
   "revolut": "mihaicr23",
   "indiciu": "Radu știa exact cât a costat brutăria. Câți oameni de la masa lui Mihai știau suma?",
-  "cartePana": 24,
+  "cartePana": 25,
   "donatori": {}
 };
