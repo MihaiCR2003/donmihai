@@ -299,6 +299,19 @@ h1{font-size:clamp(3.2rem,16.5vw,5.6rem)}
 
 .vizite dl{display:flex;gap:2.5rem;margin:0}.vizite dt{font-weight:400}.vizite dd{margin:0;font:700 2.3rem/1.1 Bevan,serif}.vizite a{color:inherit}
 
-.vizite{margin:1.6rem 0 0;font-size:1.05rem;color:#e6d0c6}.vizite strong{font-size:1.35em;color:var(--galben)}
+#vizite{margin:1.6rem 0 0;font-size:1.05rem;color:#e6d0c6}#vizite strong{font-size:1.35em;color:var(--galben)}
 
 .oameni .lat{grid-column:span 2}.oameni .lat .portret img{aspect-ratio:1.95}.oameni .lat .replica{right:auto;max-width:18rem}
+
+/* Anotimpurile */
+.anotimp{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.banda{position:relative;z-index:7;display:flex;align-items:stretch;background:var(--galben);color:var(--cerneala);border-bottom:4px solid var(--cerneala);overflow:hidden;font:400 1.15rem/1.2 Bevan,Rockwell,Georgia,serif}
+.banda-sir{display:flex;flex:none;width:max-content;animation:banda 60s linear infinite}
+.banda-sir div{display:flex;flex:none}
+.banda-sir span{padding:.62rem 0 .62rem 1.6rem;white-space:nowrap}
+.banda-sir span::after{content:"";display:inline-block;width:1.9rem;height:.8rem;margin-left:1.6rem;vertical-align:-.02em;background:repeating-linear-gradient(115deg,var(--cerneala) 0 .38rem,transparent .38rem .76rem)}
+.banda:hover .banda-sir{animation-play-state:paused}
+.banda button{position:absolute;right:0;top:0;bottom:0;min-width:2.9rem;border:0;border-left:4px solid var(--cerneala);background:var(--galben);color:inherit;font:700 2.1rem/1 'Zilla Slab',Georgia,serif;cursor:pointer}
+.banda.sta .banda-sir{animation:none;width:100%;flex:1;justify-content:center}.banda.sta span{white-space:normal;padding-right:1.6rem}.banda.sta span::after{display:none}
+@keyframes banda{to{transform:translateX(-50%)}}
+.artificii{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

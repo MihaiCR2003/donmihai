@@ -126,7 +126,7 @@
     mesaj("Mă conectez…");
     return api("GET").then(function (r) {
       date = citeste(r.content); sha = r.sha; aduse = aliniaza();
-      $("rev").value = date.revolut || ""; $("ind").value = date.indiciu || ""; litere();
+      $("rev").value = date.revolut || ""; $("ind").value = date.indiciu || ""; $("efect").value = date.efect || ""; $("banda").value = date.banda || ""; litere();
       return episoade();
     }).then(function () {
       mesaj(""); $("intrare").hidden = true; $("panou").hidden = $("legaturi").hidden = false; $("stare").textContent = "Totul e salvat"; deseneaza(); vizite(); if (aduse) marcheaza();
@@ -158,7 +158,7 @@
     ordoneaza(l);
     $("nou").value = $("suma").value = ""; marcheaza(); deseneaza(); $("nou").focus();
   };
-  $("rev").oninput = $("pana").onchange = marcheaza;
+  $("rev").oninput = $("pana").onchange = $("efect").onchange = $("banda").oninput = marcheaza;
   $("ind").oninput = function () { litere(); marcheaza(); };
   $("inapoi").onclick = function () { luni = zi(luni, -7); deseneaza(); };
   $("inainte").onclick = function () { luni = zi(luni, 7); deseneaza(); };
@@ -166,7 +166,7 @@
     var r = $("rev").value.trim().replace(/^@/, "").replace(/^(https?:\/\/)?(www\.)?revolut\.me\//i, "").replace(/\/+$/, "");
     if (r && !/^[a-z0-9_.-]+$/i.test(r)) { mesaj("Numele Revolut nu pare corect. Scrie doar partea de după revolut.me/", true); return; }
     date.indiciu = $("ind").value.trim().replace(/\s+/g, " "); date.cartePana = parseInt($("pana").value, 10) || date.cartePana;
-    date.revolut = r; $("rev").value = r;
+    date.revolut = r; $("rev").value = r; date.efect = $("efect").value; date.banda = $("banda").value.trim().replace(/\s+/g, " ");
     $("salveaza").disabled = true; mesaj(""); $("stare").textContent = "Salvez…";
     api("PUT", { message: "Actualizare carnet", content: scrie(date), sha: sha }).then(function (x) {
       sha = x.content.sha; schimbat = false; $("stare").textContent = "Salvat. Apare pe site în câteva minute.";

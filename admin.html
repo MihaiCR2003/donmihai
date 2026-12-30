@@ -8,8 +8,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self'; connect-src 'self' https://api.github.com https://donmihai.goatcounter.com; base-uri 'none'; form-action 'none'">
 <title>Admin | Don Mihai</title>
 <link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="style.css?v=7">
-<script src="admin.js?v=5" defer></script>
+<link rel="stylesheet" href="style.css?v=8">
+<script src="admin.js?v=6" defer></script>
 </head>
 <body>
 <main class="lista admin">
@@ -66,6 +66,20 @@
       <h2><label for="pana">Ultimul episod postat</label></h2>
       <select id="pana"></select>
       <p class="nota">Cartea se oprește la episodul ales, ca nimeni să nu citească înainte.</p>
+    </section>
+    <section class="cutie">
+      <h2><label for="efect">Anotimpul de pe site</label></h2>
+      <select id="efect">
+        <option value="">Automat, după dată</option>
+        <option value="revelion">Anul Nou: artificii și ninsoare</option>
+        <option value="iarna">Iarnă: ninsoare</option>
+        <option value="primavara">Primăvară: petale</option>
+        <option value="vara">Vară: licurici</option>
+        <option value="toamna">Toamnă: frunze</option>
+        <option value="oprit">Fără efecte</option>
+      </select>
+      <label for="banda">Textul de pe banda galbenă <input id="banda" maxlength="80" autocomplete="off" placeholder="An Nou Fericit!"></label>
+      <p class="nota">Lasă gol și textul se alege singur, după anotimp.</p>
     </section>
     <details class="cutie">
       <summary>Linkul de Revolut</summary>

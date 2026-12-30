@@ -3,5 +3,7 @@ window.DON_MIHAI = {
   "revolut": "mihaicr23",
   "indiciu": "Trei genți, trei locuri. Oamenii lui Radu au venit doar la una. Cine este trădătorul?",
   "cartePana": 26,
+  "efect": "",
+  "banda": "",
   "donatori": {}
 };
