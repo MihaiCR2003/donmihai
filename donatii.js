@@ -5,5 +5,12 @@ window.DON_MIHAI = {
   "cartePana": 26,
   "efect": "",
   "banda": "",
-  "donatori": {}
+  "donatori": {
+    "2026-12-28": [
+      {
+        "nume": "andrei_razvan_y",
+        "suma": 10
+      }
+    ]
+  }
 };

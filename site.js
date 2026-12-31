@@ -7,7 +7,7 @@
   // Un rând poate fi doar numele sau { nume, suma }.
   var mic = function (n) { return n.toLocaleLowerCase("ro"); };
   var aduna = function (a, b) { return Math.round((a + b) * 100) / 100; };
-  var bani = function (x) { return x ? x.toLocaleString("ro-RO", { minimumFractionDigits: x % 1 ? 2 : 0, maximumFractionDigits: 2 }) + "\u00a0€" : ""; };
+  var bani = function (x) { return x ? x.toLocaleString("ro-RO", { minimumFractionDigits: x % 1 ? 2 : 0, maximumFractionDigits: 2 }) + (x === 1 ? "\u00a0leu" : x % 1 || (x % 100 > 0 && x % 100 < 20) ? "\u00a0lei" : "\u00a0de\u00a0lei") : ""; };
   function saptamana(k) {
     var l = (date.donatori || {})[k], r = [], dupa = {};
     (Array.isArray(l) ? l : []).forEach(function (x) {
@@ -80,6 +80,7 @@
   var locuri = $("top").querySelectorAll(".nume");
   lista(luni).forEach(function (x, i) {
     locuri[i].textContent = x.nume;
+    if (x.nume.length > 13) locuri[i].classList.add("lung");
     if (x.suma) { var c = document.createElement("strong"); c.className = "suma"; c.textContent = bani(x.suma); locuri[i].parentNode.appendChild(c); }
     locuri[i].classList.remove("liber");
   });

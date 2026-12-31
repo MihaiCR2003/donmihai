@@ -53,7 +53,7 @@
 
   function mic(n) { return n.toLocaleLowerCase("ro"); }
   function aduna(a, b) { return Math.round((a + b) * 100) / 100; }
-  function bani(x) { return x.toLocaleString("ro-RO", { minimumFractionDigits: x % 1 ? 2 : 0, maximumFractionDigits: 2 }) + "\u00a0€"; }
+  function bani(x) { return x.toLocaleString("ro-RO", { minimumFractionDigits: x % 1 ? 2 : 0, maximumFractionDigits: 2 }) + (x === 1 ? "\u00a0leu" : x % 1 || (x % 100 > 0 && x % 100 < 20) ? "\u00a0lei" : "\u00a0de\u00a0lei"); }
   function gaseste(l, n) { return l.filter(function (x) { return mic(x.nume) === mic(n); })[0]; }
   function ordoneaza(l) { l.sort(function (a, b) { return b.suma - a.suma; }); }
   function total(n) { var t = 0; Object.keys(date.donatori).forEach(function (x) { var o = gaseste(date.donatori[x], n); if (o) t = aduna(t, o.suma); }); return t; }
@@ -147,7 +147,7 @@
     e.preventDefault();
     var n = $("nou").value.trim().replace(/\s+/g, " ");
     if (!n) return;
-    var s = Number($("suma").value.trim().replace(/€|\s/g, "").replace(",", "."));
+    var s = Number($("suma").value.trim().replace(/lei|leu|ron|\s/gi, "").replace(",", "."));
     if (!(s > 0)) { mesaj("Scrie suma ca număr, de exemplu 5 sau 7,50.", true); $("suma").focus(); return; }
     var l = lista(), o = gaseste(l, n);
     if (o) o.suma = aduna(o.suma, s);

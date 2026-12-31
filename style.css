@@ -315,3 +315,5 @@ h1{font-size:clamp(3.2rem,16.5vw,5.6rem)}
 .banda.sta .banda-sir{animation:none;width:100%;flex:1;justify-content:center}.banda.sta span{white-space:normal;padding-right:1.6rem}.banda.sta span::after{display:none}
 @keyframes banda{to{transform:translateX(-50%)}}
 .artificii{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+@media (max-width:560px){.randuri li:has(.suma){grid-template-columns:3.4rem minmax(0,1fr) auto}.nume.lung{font-size:1.55rem;padding-right:.5rem}}

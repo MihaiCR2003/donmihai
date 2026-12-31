@@ -8,8 +8,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self'; connect-src 'self' https://api.github.com https://donmihai.goatcounter.com; base-uri 'none'; form-action 'none'">
 <title>Admin | Don Mihai</title>
 <link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="style.css?v=8">
-<script src="admin.js?v=6" defer></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script src="admin.js?v=7" defer></script>
 </head>
 <body>
 <main class="lista admin">
@@ -49,7 +49,7 @@
       <p class="sapt"><button type="button" id="inapoi" aria-label="Săptămâna dinainte">‹</button> <strong id="sapt" aria-live="polite"></strong> <button type="button" id="inainte" aria-label="Săptămâna următoare">›</button></p>
       <form id="adauga">
         <label for="nou">Nume <input id="nou" list="stiute" maxlength="30" autocomplete="off" required></label>
-        <label for="suma">Suma în € <input id="suma" inputmode="decimal" autocomplete="off" maxlength="8" required></label>
+        <label for="suma">Suma în lei <input id="suma" inputmode="decimal" autocomplete="off" maxlength="8" required></label>
         <button type="submit" class="mic-buton">Adaugă</button>
       </form>
       <datalist id="stiute"></datalist>
