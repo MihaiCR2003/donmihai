@@ -39,7 +39,7 @@
     if (!pornit) return;
     lin2(gPloaie, i === 1 || i === 2 ? 1.8 : 0, 0.8);
     if (i < 0) { if (voce && /^scena/.test(voce.numai)) taci(); return; }
-    setTimeout(function () { if (pornit && scenaAcum === i && !spuse[i]) { spuse[i] = 1; spune("scena" + (i + 1)); } }, 350);
+    setTimeout(function () { if (pornit && scenaAcum === i && !spuse[i]) { spuse[i] = 1; spune(SCENE[i].voce || "scena" + (i + 1)); } }, 350);
   }
   function comuta() {
     pregateste(); pornit = !pornit;
@@ -99,10 +99,13 @@
     { ploaie: 1, s: [["f-arestare-bg", 3, -3, 0, 0, 1.1, 1.16], ["f-arestare-fg", -9, 4, 0, 0, 1, 1.06]] },
     { ploaie: 1, s: [["f-umbra-bg", 0, 0, 2, -2, 1.12, 1.06], ["f-umbra-fg", 6, -3, 4, 0, 0.9, 1.16]] },
     { s: [["f-radu-bg", 3, -3, 0, 0, 1.08, 1.12], ["f-radu-fg", 0, 0, 7, 0, 1, 1.13]] },
-    { s: [["f-fata-in-fata-bg", 0, 0, 0, 0, 1.18, 1.06], ["f-fata-in-fata-fg", -11, 0, 0, 0, 1.03, 1.03, "inset(0 47% 0 0)"], ["f-fata-in-fata-fg", 11, 0, 0, 0, 1.03, 1.03, "inset(0 0 0 53%)"]] }
+    { voce: "scena6", o: "38% 42%", s: [["f-registru", 0, 0, 0, 0, 1.02, 1.24]] },
+    { voce: "scena5", s: [["f-fata-in-fata-bg", 0, 0, 0, 0, 1.18, 1.06], ["f-fata-in-fata-fg", -11, 0, 0, 0, 1.03, 1.03, "inset(0 47% 0 0)"], ["f-fata-in-fata-fg", 11, 0, 0, 0, 1.03, 1.03, "inset(0 0 0 53%)"]] },
+    { voce: "scena7", o: "50% 100%", s: [["f-genti", 0, 0, 0, 0, 1.16, 1]] },
+    { voce: "scena8", o: "52% 48%", s: [["f-gara", 0, 0, 0, 0, 1.02, 1.34]] }
   ];
   // Replicile din episoade, ca subtitrările din videoclipuri; * = cuvânt roșu
-  var REPLICI = ["Tata murise pentru o *taxă. Cu mine se *terminase.", "Varga era după *gratii. Dar *războiul abia începea.", "Cineva ne *urmărea deja. Din *umbră.", "*Taxa se plătește mereu, băiete. Dacă nu ție, *mie.", "Voi ce ați face în *locul meu?"];
+  var REPLICI = ["Tata murise pentru o *taxă. Cu mine se *terminase.", "Varga era după *gratii. Dar *războiul abia începea.", "Cineva ne *urmărea deja. Din *umbră.", "*Taxa se plătește mereu, băiete. Dacă nu ție, *mie.", "Tu îmi dai *cartierul vechi. Eu îți dau *pagina.", "Voi ce ați face în *locul meu?", "Trei *oameni. Trei genți. Trei *minciuni.", "Au luat *geanta. Au lăsat o *za."];
   var poveste = $("poveste"), figuri = poveste.querySelectorAll("figure");
   var el = function (t, c, p) { var x = document.createElement(t); if (c) x.className = c; if (p) p.appendChild(x); return x; };
   var pista = el("div", "pista", poveste), scena = el("div", "scena", pista), spus = el("div", "spus", scena);
@@ -130,7 +133,7 @@
   var panza = el("canvas", "", cadru), cx = panza.getContext("2d"), muchie = el("div", "muchie", cadru), titlu = el("p", "titrare", cadru), ultimul = "", mers = el("div", "mers", cadru);
   titlu.setAttribute("aria-hidden", "true");
   panza.width = 400; panza.height = 500;
-  pista.style.height = (SCENE.length * 85 + 60) + "vh";
+  pista.style.height = (SCENE.length * 74 + 60) + "vh";
   poveste.setAttribute("aria-label", "Povestea până acum"); poveste.removeAttribute("aria-labelledby");
   poveste.classList.add("film");
   new IntersectionObserver(function (e, o) {
@@ -207,7 +210,7 @@
       });
       SCENE.forEach(function (S, i) { S.p.className = i === activ ? "acum" : ""; });
       muchie.style.visibility = taie ? "visible" : "hidden"; if (taie) muchie.style.clipPath = taie;
-      var su = p - activ, vs = vocea("scena" + (activ + 1)), prins = -r.top > -vh * 0.25 && r.bottom > vh * 0.6;
+      var su = p - activ, vs = vocea(SCENE[activ].voce || "scena" + (activ + 1)), prins = -r.top > -vh * 0.25 && r.bottom > vh * 0.6;
       var ss = activ ? (su + 0.12) / 0.72 : su / 0.6;
       titrare(activ, vs >= 0 ? vs : pornit && !faraVoce ? -1 : ss < 0 ? -1 : Math.min(ss, 0.999));
       if (vs >= 0) viu = true;

@@ -36,6 +36,46 @@
     bara.parentNode.insertBefore(b, bara);
   }
 
+  /* Zăpada de pe rame: un strat pe marginea de sus a fiecărei poze, cu țurțuri */
+  if (ales === "iarna" || ales === "revelion") {
+    [].forEach.call(document.querySelectorAll(".portret"), function (q) { q.firstElementChild.src = "img/iarna-" + q.getAttribute("data-voce") + ".webp"; });
+    document.documentElement.classList.add("ninsa");
+    var NS = "http://www.w3.org/2000/svg", rame = [], nou = function (t, a, tata) { var e = document.createElementNS(NS, t); for (var n in a) e.setAttribute(n, a[n]); if (tata) tata.appendChild(e); return e; };
+    var deseneaza = function (r) {
+      var el = r.el, w = el.offsetWidth; if (!w || !el.offsetParent) return;
+      var s = r.svg, sam = r.nr * 7919 + 13, la0 = function (a, z) { sam = (sam * 16807) % 2147483647; return a + (sam / 2147483647) * (z - a); };
+      var m = Math.max(0.62, Math.min(1.25, w / 300)), o = 6, T = 24 * m, W = w + 2 * o, J = 78 * m, f = function (n) { return n.toFixed(1); };
+      if (r.w !== w) {
+        r.w = w; s.textContent = ""; s.setAttribute("width", W); s.setAttribute("height", T + J); s.setAttribute("viewBox", "0 0 " + f(W) + " " + f(T + J));
+        // sus: movile moi; jos: valuri, cu țurțuri din loc în loc
+        var x = 0, y = T - 5 * m, d = "M0 " + f(T + 6 * m) + "Q-1 " + f(y) + " " + f(8 * m) + " " + f(y); x = 8 * m;
+        while (x < W - 9 * m) { var p = Math.min(la0(34, 78) * m, W - 8 * m - x), sus = la0(7, 21) * m, y2 = x + p > W - 12 * m ? T - 5 * m : T - la0(4, 9) * m; d += "C" + f(x + p * 0.3) + " " + f(T - sus - 4 * m) + " " + f(x + p * 0.7) + " " + f(T - sus - 3 * m) + " " + f(x + p) + " " + f(y2); x += p; }
+        d += "Q" + f(W + 1) + " " + f(T - 4 * m) + " " + f(W) + " " + f(T + 6 * m);
+        var turturi = "", luciu = "", umbra = "", de_la = la0(1, 3) | 0, i = 0; x = W;
+        while (x > 1) {
+          var g = Math.min(la0(13, 27) * m, x), jos = T + 6 * m; if (x - g < 7 * m) g = x;
+          var burta = jos + la0(5, 13) * m; d += "C" + f(x - g * 0.15) + " " + f(burta) + " " + f(x - g * 0.85) + " " + f(burta) + " " + f(x - g) + " " + f(jos);
+          if (i++ % 3 !== de_la || la0(0, 1) < 0.3) { var c = x - g / 2, l = la0(12, 50) * m * (la0(0, 1) < 0.35 ? 1 : 0.6) * (el.classList.contains("carnet") ? 0.3 : 1), gr = la0(3, 5) * m, v = jos + 3 * m; turturi += "M" + f(c - gr) + " " + f(v) + "Q" + f(c - gr * 0.35) + " " + f(v + l * 0.55) + " " + f(c) + " " + f(v + l + 6 * m) + "Q" + f(c + gr * 0.45) + " " + f(v + l * 0.55) + " " + f(c + gr) + " " + f(v) + "Z"; luciu += "M" + f(c - gr * 0.3) + " " + f(v + 4 * m) + "L" + f(c - gr * 0.08) + " " + f(v + l * 0.62); }
+          umbra += "M" + f(x - g * 0.2) + " " + f(jos + 2 * m) + "Q" + f(x - g * 0.5) + " " + f(burta - 4 * m) + " " + f(x - g * 0.8) + " " + f(jos + 2 * m);
+          x -= g;
+        }
+        nou("path", { d: turturi, "class": "turturi" }, s); nou("path", { d: luciu, "class": "luciu" }, s); nou("path", { d: d + "Z", "class": "nea" }, s); nou("path", { d: umbra, "class": "umbra-nea" }, s);
+      }
+      s.style.left = el.offsetLeft - o + "px"; s.style.top = el.offsetTop - T + "px";
+    };
+    var pune = function (el) {
+      if (el.zapada || !el.offsetParent) return; el.zapada = 1;
+      var s = nou("svg", { "class": "zapada", "aria-hidden": "true" }); el.insertAdjacentElement("afterend", s); rame.push({ el: el, svg: s, nr: rame.length + 1 }); deseneaza(rame[rame.length - 1]);
+    };
+    var toate = function () { [].forEach.call(document.querySelectorAll(".portret,.special video,.cadru,.plansa figure,.carnet,.poza figure img"), pune); rame = rame.filter(function (r) { return r.el.isConnected; }); rame.forEach(deseneaza); };
+    toate(); addEventListener("load", toate);
+    var asteapta = 0, iar = function () { cancelAnimationFrame(asteapta); asteapta = requestAnimationFrame(toate); };
+    addEventListener("resize", iar);
+    if (window.ResizeObserver) new ResizeObserver(iar).observe(document.body);
+    var cartea = document.getElementById("carte");
+    if (cartea && window.MutationObserver) new MutationObserver(function () { [].forEach.call(cartea.querySelectorAll(".poza figure img"), pune); }).observe(cartea, { childList: true, subtree: true });
+  }
+
   /* Efectele */
   if (!ales || linistit) return;
   var p = document.createElement("canvas"), k = p.getContext("2d");
