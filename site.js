@@ -54,6 +54,10 @@
     v.hidden = false;
   }).catch(function () {});
 
+  // Când pornește episodul special, muzica paginii se oprește
+  if ($("film")) $("film").addEventListener("play", function () { var b = $("sunet"); if (b && b.getAttribute("aria-pressed") === "true") b.click(); if (b) b.style.visibility = "hidden"; });
+  if ($("film")) $("film").addEventListener("pause", function () { var b = $("sunet"); if (b) b.style.visibility = ""; });
+
   // Indiciul săptămânii, scris din pagina de admin
   var ind = String(date.indiciu || "").trim();
   if (ind) { $("indiciu-text").textContent = ind; $("bilet").hidden = false; }
