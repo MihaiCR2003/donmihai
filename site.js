@@ -63,6 +63,34 @@
   if ($("film")) $("film").addEventListener("play", function () { var b = $("sunet"); if (b && b.getAttribute("aria-pressed") === "true") b.click(); if (b) b.style.visibility = "hidden"; });
   if ($("film")) $("film").addEventListener("pause", function () { var b = $("sunet"); if (b) b.style.visibility = ""; });
 
+  // Episodul special pornește singur când ajungi la el și se oprește când treci mai departe.
+  // Browserele permit pornirea automată numai fără sunet; dacă sunetul paginii e deja pornit, încercăm cu sunet.
+  (function () {
+    var film = $("film"), bs = $("film-sunet");
+    if (!film || !bs || !window.IntersectionObserver) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData)) return;
+    var vazut = false, oprit = false, euOpresc = false;
+    var arata = function () { bs.hidden = !(film.muted && !film.paused); };
+    var porneste = function () {
+      if (!vazut || oprit || !film.paused) return;
+      var b = $("sunet"), alAlt = film.dataset.pornit;
+      if (!alAlt) film.muted = !(b && b.getAttribute("aria-pressed") === "true");
+      var p = film.play();
+      if (p) p.then(function () { film.dataset.pornit = "1"; if (!vazut) { euOpresc = true; film.pause(); } }, function () {
+        if (film.muted || !vazut) return;
+        film.muted = true; var q = film.play(); if (q) q.then(function () { film.dataset.pornit = "1"; }, function () {});
+      });
+    };
+    film.addEventListener("play", function () { oprit = false; arata(); });
+    film.addEventListener("pause", function () { if (!euOpresc) oprit = true; euOpresc = false; arata(); });
+    film.addEventListener("volumechange", arata);
+    bs.addEventListener("click", function () { film.muted = false; if (film.currentTime < 20) film.currentTime = 0; film.play(); });
+    new IntersectionObserver(function (e) {
+      vazut = e[e.length - 1].intersectionRatio >= 0.5;
+      if (vazut) porneste(); else if (!film.paused) { euOpresc = true; film.pause(); }
+    }, { threshold: [0, 0.5] }).observe(film);
+  })();
+
   // Indiciul săptămânii, scris din pagina de admin
   var ind = String(date.indiciu || "").trim();
   if (ind && !ascuns("indiciu")) { $("indiciu-text").textContent = ind; $("bilet").hidden = false; }

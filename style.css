@@ -320,6 +320,9 @@ h1{font-size:clamp(3.2rem,16.5vw,5.6rem)}
 
 .special{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding:clamp(3.5rem,8vw,6.5rem) var(--margine) 0}
 .special video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border:4px solid var(--os)}
+.film-cadru{position:relative}
+.film-sunet{position:absolute;z-index:2;left:50%;top:14%;transform:translateX(-50%);white-space:nowrap;background:var(--galben);color:var(--cerneala);font:700 1.15rem/1.2 'Zilla Slab',Georgia,serif;padding:.8em 1.2em;border:3px solid var(--cerneala);cursor:pointer}
+.film-sunet:hover{background:#ffe06a}.film-sunet[hidden]{display:none}
 .special h2{margin-bottom:1.2rem}.special-text p{max-width:44ch}
 @media (max-width:819px){.special{grid-template-columns:minmax(0,1fr)}.special-text{order:-1}.special video{max-width:24rem;margin:0 auto}}
 

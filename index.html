@@ -20,9 +20,9 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/bevan-ro-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 <script src="donatii.js" defer></script>
-<script src="site.js?v=9" defer></script>
+<script src="site.js?v=10" defer></script>
 <script src="miscare.js?v=5" defer></script>
 <script src="anotimp.js?v=3" defer></script>
 <script src="sus.js?v=1" defer></script>
@@ -59,7 +59,10 @@
 </section>
 
 <section class="special" id="special" aria-labelledby="t-special">
-  <video id="film" controls playsinline preload="none" width="720" height="1280" poster="video/special-2027.webp" src="video/special-2027.mp4?v=2" aria-label="Episodul special de Anul Nou, 1 minut și 20 de secunde, cu subtitrare"></video>
+  <div class="film-cadru">
+    <video id="film" controls playsinline preload="none" width="720" height="1280" poster="video/special-2027.webp" src="video/special-2027.mp4?v=2" aria-label="Episodul special de Anul Nou, 1 minut și 20 de secunde, cu subtitrare"></video>
+    <button type="button" class="film-sunet" id="film-sunet" hidden>Pornește sunetul</button>
+  </div>
   <div class="special-text">
     <h2 id="t-special">Episod special: 23:47</h2>
     <p class="mare">La ora asta, cândva, Mihai a pierdut tot. În seara asta, la aceeași oră, masa e plină.</p>
