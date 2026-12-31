@@ -4,7 +4,7 @@ window.DON_MIHAI = {
   "indiciu": "Trei genți, trei locuri. Oamenii lui Radu au venit doar la una. Cine este trădătorul?",
   "cartePana": 26,
   "efect": "",
-  "banda": "🎆An Nou Fericit!🎆",
+  "banda": "🎆An Nou Fericit !🎆",
   "donatori": {
     "2026-12-28": [
       {
