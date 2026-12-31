@@ -74,6 +74,35 @@
     return adus;
   }
 
+  // Temele: fiecare are un comutator; cea pusă cu mâna („Pune acum”) are întâietate față de dată
+  var TEME = [["revelion", "Revelion", "27 decembrie – 3 ianuarie", "Artificii, ninsoare și zăpadă pe rame"], ["iarna", "Iarnă", "până la sfârșitul lui februarie", "Ninsoare, zăpadă și țurțuri pe rame"], ["primavara", "Primăvară", "martie – mai", "Petale și crengi înflorite pe rame"], ["vara", "Vară", "iunie – august", "Licurici și ghirlande cu becuri pe rame"], ["toamna", "Toamnă", "septembrie – noiembrie", "Frunze și dovleci pe rame"]];
+  function temaZilei() {
+    var a = new Date(), z = (a.getMonth() + 1) * 100 + a.getDate(), t = z >= 1227 || z <= 103 ? "revelion" : z >= 1201 || z < 301 ? "iarna" : z < 601 ? "primavara" : z < 901 ? "vara" : "toamna", o = date.teme_oprite;
+    return o.indexOf(t) < 0 ? t : t === "revelion" && o.indexOf("iarna") < 0 ? "iarna" : "";
+  }
+  function puneTeme() {
+    if (!Array.isArray(date.teme_oprite)) date.teme_oprite = [];
+    if (date.efect === "oprit") { date.efect = ""; date.teme_oprite = TEME.map(function (t) { return t[0]; }); }
+    var o = date.teme_oprite, acum = date.efect || temaZilei(), nume = "";
+    $("teme").textContent = "";
+    TEME.forEach(function (t) {
+      var li = document.createElement("li"), c = document.createElement("input"), d = document.createElement("label"), n = document.createElement("b"), m = document.createElement("small"), p = document.createElement("span"), b = document.createElement("button"), v = document.createElement("a"), merge = o.indexOf(t[0]) < 0;
+      if (acum === t[0]) nume = t[1];
+      li.className = (date.efect === t[0] ? "acum" : "") + (merge ? "" : " oprita");
+      c.type = "checkbox"; c.className = "comutator"; c.setAttribute("role", "switch"); c.id = "tema-" + t[0]; c.checked = merge;
+      c.onchange = function () {
+        if (c.checked) o.splice(o.indexOf(t[0]), 1); else { o.push(t[0]); if (date.efect === t[0]) date.efect = ""; }
+        gata(c.id);
+      };
+      d.htmlFor = c.id; d.style.margin = 0; n.textContent = t[1]; m.textContent = t[3] + ". " + t[2].charAt(0).toUpperCase() + t[2].slice(1) + "."; d.appendChild(n); d.appendChild(m);
+      p.className = "fapte"; b.type = "button"; b.className = "mic-buton"; b.id = "acum-" + t[0]; b.textContent = date.efect === t[0] ? "Scoate" : "Pune acum"; b.setAttribute("aria-label", b.textContent + ": " + t[1]);
+      b.onclick = function () { if (date.efect === t[0]) date.efect = ""; else { date.efect = t[0]; if (!merge) o.splice(o.indexOf(t[0]), 1); } gata(b.id); };
+      v.href = "./?anotimp=" + t[0]; v.target = "_blank"; v.rel = "noopener"; v.textContent = "Vezi"; v.setAttribute("aria-label", "Vezi tema " + t[1] + " într-o filă nouă");
+      p.appendChild(b); p.appendChild(v); li.appendChild(c); li.appendChild(d); li.appendChild(p); $("teme").appendChild(li);
+    });
+    $("tema-acum").textContent = !nume ? "Acum: fără temă." : "Acum: " + nume + (date.efect ? ", pusă de tine." : ", după dată.");
+    function gata(id) { puneTeme(); marcheaza(); $(id).focus(); }
+  }
   function deseneaza() {
     var azi = new Date(), aceasta = k(luni) === k(new Date(azi.getFullYear(), azi.getMonth(), azi.getDate() - (azi.getDay() + 6) % 7));
     $("sapt").textContent = (aceasta ? "Săptămâna asta: " : "") + scurt(luni) + " – " + scurt(zi(luni, 6));
@@ -126,7 +155,7 @@
     mesaj("Mă conectez…");
     return api("GET").then(function (r) {
       date = citeste(r.content); sha = r.sha; aduse = aliniaza();
-      $("rev").value = date.revolut || ""; $("ind").value = date.indiciu || ""; $("efect").value = date.efect || ""; $("banda").value = date.banda || ""; litere();
+      $("rev").value = date.revolut || ""; $("ind").value = date.indiciu || ""; puneTeme(); $("banda").value = date.banda || ""; litere();
       return episoade();
     }).then(function () {
       mesaj(""); $("intrare").hidden = true; $("panou").hidden = $("legaturi").hidden = false; $("stare").textContent = "Totul e salvat"; deseneaza(); vizite(); if (aduse) marcheaza();
@@ -158,7 +187,7 @@
     ordoneaza(l);
     $("nou").value = $("suma").value = ""; marcheaza(); deseneaza(); $("nou").focus();
   };
-  $("rev").oninput = $("pana").onchange = $("efect").onchange = $("banda").oninput = marcheaza;
+  $("rev").oninput = $("pana").onchange = $("banda").oninput = marcheaza;
   $("ind").oninput = function () { litere(); marcheaza(); };
   $("inapoi").onclick = function () { luni = zi(luni, -7); deseneaza(); };
   $("inainte").onclick = function () { luni = zi(luni, 7); deseneaza(); };
@@ -166,7 +195,7 @@
     var r = $("rev").value.trim().replace(/^@/, "").replace(/^(https?:\/\/)?(www\.)?revolut\.me\//i, "").replace(/\/+$/, "");
     if (r && !/^[a-z0-9_.-]+$/i.test(r)) { mesaj("Numele Revolut nu pare corect. Scrie doar partea de după revolut.me/", true); return; }
     date.indiciu = $("ind").value.trim().replace(/\s+/g, " "); date.cartePana = parseInt($("pana").value, 10) || date.cartePana;
-    date.revolut = r; $("rev").value = r; date.efect = $("efect").value; date.banda = $("banda").value.trim().replace(/\s+/g, " ");
+    date.revolut = r; $("rev").value = r; date.banda = $("banda").value.trim().replace(/\s+/g, " ");
     $("salveaza").disabled = true; mesaj(""); $("stare").textContent = "Salvez…";
     api("PUT", { message: "Actualizare carnet", content: scrie(date), sha: sha }).then(function (x) {
       sha = x.content.sha; schimbat = false; $("stare").textContent = "Salvat. Apare pe site în câteva minute.";

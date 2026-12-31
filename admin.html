@@ -8,8 +8,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self'; connect-src 'self' https://api.github.com https://donmihai.goatcounter.com; base-uri 'none'; form-action 'none'">
 <title>Admin | Don Mihai</title>
 <link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="style.css?v=11">
-<script src="admin.js?v=7" defer></script>
+<link rel="stylesheet" href="style.css?v=12">
+<script src="admin.js?v=8" defer></script>
 </head>
 <body>
 <main class="lista admin">
@@ -68,16 +68,10 @@
       <p class="nota">Cartea se oprește la episodul ales, ca nimeni să nu citească înainte.</p>
     </section>
     <section class="cutie">
-      <h2><label for="efect">Anotimpul de pe site</label></h2>
-      <select id="efect">
-        <option value="">Automat, după dată</option>
-        <option value="revelion">Anul Nou: artificii și ninsoare</option>
-        <option value="iarna">Iarnă: ninsoare</option>
-        <option value="primavara">Primăvară: petale</option>
-        <option value="vara">Vară: licurici</option>
-        <option value="toamna">Toamnă: frunze</option>
-        <option value="oprit">Fără efecte</option>
-      </select>
+      <h2>Temele site-ului</h2>
+      <p id="tema-acum" role="status"></p>
+      <ul id="teme" class="teme"></ul>
+      <p class="nota">Butonul din stânga pornește sau oprește tema. Cele pornite vin singure la data lor. Cu „Pune acum” o arăți imediat, până o scoți.</p>
       <label for="banda">Textul de pe banda galbenă <input id="banda" maxlength="80" autocomplete="off" placeholder="An Nou Fericit!"></label>
       <p class="nota">Lasă gol și textul se alege singur, după anotimp.</p>
     </section>
