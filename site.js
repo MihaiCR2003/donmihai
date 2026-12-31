@@ -44,8 +44,13 @@
     return;
   }
 
+  // Părțile ascunse din pagina de admin
+  var ascuns = function (x) { return Array.isArray(date.ascunse) && date.ascunse.indexOf(x) >= 0; };
+  if (ascuns("special")) $("special").hidden = true;
+  if (ascuns("personaje")) document.querySelector(".familia").hidden = true;
+
   // Vizitele de până acum, de la GoatCounter; dacă nu răspunde, rândul rămâne ascuns
-  if (window.fetch) fetch("https://donmihai.goatcounter.com/counter/TOTAL.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+  if (window.fetch && !ascuns("vizite")) fetch("https://donmihai.goatcounter.com/counter/TOTAL.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     var n = Number(String(d.count).replace(/\D/g, ""));
     if (!n) return;
     var c = document.createElement("strong"), v = $("vizite"), z = n % 100;
@@ -60,7 +65,7 @@
 
   // Indiciul săptămânii, scris din pagina de admin
   var ind = String(date.indiciu || "").trim();
-  if (ind) { $("indiciu-text").textContent = ind; $("bilet").hidden = false; }
+  if (ind && !ascuns("indiciu")) { $("indiciu-text").textContent = ind; $("bilet").hidden = false; }
 
   // Butonul de Revolut
   var nume = String(date.revolut || "").trim().replace(/^@/, "").replace(/^(https?:\/\/)?(www\.)?revolut\.me\//i, "").replace(/\/+$/, "");

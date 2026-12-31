@@ -1,0 +1,82 @@
+/* Pagina de admin: un registru cu file laterale */
+.pag-admin{--h-file:4.4rem;--albastru:#1d2f6f;--sters:#3c4a40}
+.pag-admin [hidden]{display:none!important}
+.intra{max-width:34rem;margin:0 auto;padding:clamp(2rem,8vh,6rem) 20px 3rem}
+.intra h1{font-size:clamp(2.2rem,7vw,3.2rem);margin:0 0 1.5rem}
+.foaie-admin{background:var(--registru);color:var(--cerneala);border:4px solid var(--cerneala);box-shadow:10px 10px 0 var(--visin-adanc);padding:1.6rem}
+.foaie-admin .buton{border-width:3px}.foaie-admin details{margin-top:1.2rem;padding-top:1rem;border-top:2px solid var(--linie)}.foaie-admin summary{font-weight:700;cursor:pointer}
+.foaie-admin label,.registru label{display:block;font-weight:700}.foaie-admin .bifa{font-weight:400;margin:1rem 0}
+.foaie-admin input:not([type=checkbox]),.registru input:not([type=checkbox]),.registru textarea,.registru select{display:block;width:100%;margin-top:.3rem;padding:.65em .7em;font:inherit;font-weight:400;background:#fff;color:var(--cerneala);border:3px solid var(--cerneala);border-radius:0}
+
+.birou{display:grid;grid-template-columns:13.5rem minmax(0,54rem);justify-content:center;align-items:start;padding:2.2rem 24px 7rem}
+.file{position:sticky;top:2.2rem;display:grid;gap:.5rem;padding-top:2.6rem}
+.file a{display:flex;align-items:center;gap:.8rem;margin-right:0;padding:.75rem 1rem;background:#b5c4ab;color:var(--cerneala);border:4px solid var(--cerneala);border-right:0;font-weight:700;text-decoration:none;margin-left:1.1rem;transition:margin .15s}
+.file a:hover{margin-left:.5rem}
+.file a[aria-current]{background:var(--registru);margin-left:0;margin-right:-4px;position:relative;z-index:2}
+.registru{position:relative;z-index:1;background:var(--registru);color:var(--cerneala);border:4px solid var(--cerneala);box-shadow:12px 12px 0 var(--visin-adanc);min-height:80vh;padding:2.2rem clamp(1.2rem,4vw,3rem) 3rem;outline:0}
+.registru h1{font-size:clamp(1.9rem,4.5vw,2.7rem);margin:0 0 1rem}
+.registru h2{font-size:1.45rem;margin:2.6rem 0 .8rem}.registru h2 label{font:inherit}.registru h3{font-size:1.15rem;margin:1.8rem 0 .6rem}
+.registru p{margin:.6rem 0;max-width:62ch}.registru a:not(.buton){color:inherit}
+.starea{display:flex;align-items:baseline;gap:.6rem}
+.starea::before{content:"";flex:none;width:.8rem;height:.8rem;border:2px solid var(--cerneala);border-radius:50%;background:#fff}
+.starea.bine::before{background:#3f8f4f}.starea.merge::before{background:var(--galben)}.starea.rau::before{background:#c23b2e;border-radius:0}
+.de-rezolvat{list-style:none;margin:1.2rem 0 0;padding:.3rem 1.1rem;background:#fff6c9;border:3px solid var(--cerneala)}
+.de-rezolvat li{padding:.7rem 0}.de-rezolvat li+li{border-top:2px solid #d9cd92}.de-rezolvat b{display:block}
+
+.cifre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:1.8rem 0 0;border-block:2px solid var(--linie)}
+.cifre.trei{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:.6rem}
+.cifre>div{display:flex;flex-direction:column;justify-content:space-between;gap:.5rem;padding:.9rem 1rem .8rem}.cifre>div+div{border-left:2px solid var(--linie)}.cifre>div:first-child{padding-left:0}
+.cifre dt{font-size:1rem;line-height:1.25;color:var(--sters)}.cifre dd{margin:0;font:400 1.9rem/1.1 Bevan,Rockwell,Georgia,serif}.cifre dd small{display:block;font:400 1rem/1.3 'Zilla Slab',serif;color:var(--sters);margin-top:.2rem}
+.treburi{list-style:none;margin:0;padding:0;border-top:2px solid var(--linie)}
+.treburi a{display:flex;justify-content:space-between;align-items:center;padding:.75rem 0;border-bottom:2px solid var(--linie);font-weight:700;text-decoration:none}
+.treburi a::after{content:"";width:.6rem;height:.6rem;margin-right:.3rem;border:solid currentColor;border-width:3px 3px 0 0;transform:rotate(45deg)}.treburi a:hover{text-decoration:underline;text-underline-offset:.2em}
+.acum-pe-site{margin:0;border-top:2px solid var(--linie)}.acum-pe-site>div{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:1rem;padding:.65rem 0;border-bottom:2px solid var(--linie)}
+.acum-pe-site dt{color:var(--sters)}.acum-pe-site dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+
+.cap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:.5rem 1.5rem}.cap h2{margin-bottom:.3rem}
+.registru .langa{display:flex;align-items:center;gap:.6rem}.registru .langa select{width:auto;margin:0;padding:.35em .6em}
+.lipsa{padding:1.1rem 0;color:var(--sters)}div.lipsa{padding:1rem 1.2rem;background:#fff6c9;color:var(--cerneala);border:3px solid var(--cerneala)}
+.grafic{margin:1.4rem 0 0}.grafic .spune{min-height:1.6em;margin:0;font-weight:700}
+.plansa-g{position:relative;margin-top:.5rem;padding-top:1.5rem}
+.plansa-g .varf{position:absolute;left:0;right:0;top:0;border-bottom:1px solid var(--linie);height:1.5rem;font-size:1rem;color:var(--sters)}
+.coloane{display:flex;align-items:flex-end;height:11rem;border-bottom:2px solid var(--cerneala)}
+.coloane button{flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;padding:0 1px;background:none;border:0;cursor:pointer}
+.coloane i{display:block;width:100%;max-width:24px;min-height:2px;background:var(--albastru);border-radius:4px 4px 0 0}
+.coloane button.ales i{background:#0e1a45}.coloane button.ales{background:rgba(29,47,111,.09)}
+.zile{display:flex;margin-top:.35rem;font-size:1rem;color:var(--sters)}.zile span{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap}
+.grafic details{margin-top:.8rem}.grafic summary{cursor:pointer}
+.bare-late{list-style:none;margin:0;padding:0}.bare-late li{display:grid;grid-template-columns:8.5rem minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.4rem 0}
+.bare-late i{display:block;height:1rem;min-width:2px;background:var(--albastru);border-radius:0 4px 4px 0}
+.registru table{width:100%;border-collapse:collapse;border-top:2px solid var(--linie)}.registru th,.registru td{padding:.55rem .8rem .55rem 0;text-align:left;border-bottom:2px solid var(--linie);overflow-wrap:anywhere}.registru th{font-weight:400;color:var(--sters)}.registru td:first-child{font-weight:700}
+.registru th:not(:first-child),.registru td:not(:first-child){text-align:right;padding-right:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.registru .sapt{justify-content:space-between;max-width:none;margin:0 0 1.2rem}.registru #adauga{margin:0 0 .5rem}.registru #adauga label{margin:0}
+.registru .admin-nume{list-style:none}.admin-nume form{display:grid;grid-template-columns:minmax(0,1fr) 7rem auto auto;gap:.5rem;width:100%;align-items:end}
+.jos-sapt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1.5rem;max-width:none!important;font-weight:700}
+.registru .teme{margin:0 0 .8rem}.registru .teme label{margin:0}
+.registru .comutator{appearance:none;-webkit-appearance:none;position:relative;width:3.4rem;height:1.95rem;margin:0;flex:none;background:#fff;border:3px solid var(--cerneala);border-radius:2rem;cursor:pointer}
+.registru .comutator::before{content:"";position:absolute;left:.18rem;top:.16rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--cerneala);transition:transform .15s}
+.registru .comutator:checked{background:var(--galben)}.registru .comutator:checked::before{transform:translateX(1.42rem)}
+.registru .prefix{display:flex;align-items:stretch;border:3px solid var(--cerneala);background:#fff;max-width:28rem}.prefix span{padding:.65em 0 .65em .7em;color:var(--sters)}.registru .prefix input{border:0;margin:0;padding-left:.1em}
+.istoric{list-style:none;margin:0;padding:0;border-top:2px solid var(--linie)}.istoric li{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:2px solid var(--linie)}
+.istoric small{display:block;font-size:1rem;color:var(--sters)}
+.pag-admin button{cursor:pointer}.pag-admin :focus-visible{outline:3px solid var(--albastru);outline-offset:2px}.file a:focus-visible,.salvare :focus-visible{outline-color:var(--galben)}
+
+.birou .salvare{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;justify-content:flex-end;gap:1.2rem;margin:0;padding:.8rem max(24px,calc((100vw - 67.5rem)/2)) max(.8rem,env(safe-area-inset-bottom));background:var(--visin-adanc);border-top:4px solid var(--cerneala)}
+.salvare #stare{margin-right:auto}
+
+@media (max-width:860px){
+.birou{display:block;padding:0 0 calc(var(--h-file) + 6.5rem)}
+.registru{border-width:0;box-shadow:none;min-height:calc(100vh - var(--h-file));min-height:calc(100svh - var(--h-file));padding:1.6rem 18px 2.5rem}
+.file{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:10;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0 0 env(safe-area-inset-bottom);background:var(--visin-adanc);border-top:4px solid var(--cerneala)}
+.file a,.file a:hover,.file a[aria-current]{flex-direction:column;justify-content:center;gap:.15rem;margin:0;height:var(--h-file);padding:0;background:none;color:var(--os);border:0;font-size:.95rem;font-weight:400}
+.file a[aria-current]{background:var(--registru);color:var(--cerneala);font-weight:700}
+.birou .salvare{bottom:calc(var(--h-file) + env(safe-area-inset-bottom));padding:.6rem 18px;gap:.9rem}.salvare .buton{font-size:1.1rem;padding:.6em .8em}
+.cifre{grid-template-columns:repeat(2,minmax(0,1fr))}.cifre>div,.cifre>div:first-child{padding:.8rem .8rem .7rem}.cifre>div:nth-child(odd){border-left:0;padding-left:0}.cifre:not(.trei)>div:nth-child(n+3){border-top:2px solid var(--linie)}
+.cifre.trei{grid-template-columns:repeat(3,minmax(0,1fr))}.cifre.trei>div{padding:.8rem .6rem}.cifre.trei>div:first-child{padding-left:0}.cifre.trei>div:nth-child(3){border-left:2px solid var(--linie)}.cifre.trei dd{font-size:1.35rem}
+.acum-pe-site>div{grid-template-columns:7.5rem minmax(0,1fr)}.bare-late li{grid-template-columns:7rem minmax(0,1fr) auto}
+}
+@media (max-width:560px){.admin-nume form{grid-template-columns:minmax(0,1fr) 6rem}.coloane{height:9rem}}
+@media (prefers-reduced-motion:reduce){.file a,.comutator::before{transition:none}}
+.foaie-admin .buton{margin-bottom:.9rem}
+@media (max-width:560px){.admin-nume li{flex-wrap:wrap}.admin-nume li>.cine{flex:1 1 100%}.file a,.file a:hover,.file a[aria-current]{font-size:.9rem;letter-spacing:-.01em}.zile span:last-child{text-align:right}}
