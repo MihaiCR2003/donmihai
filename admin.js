@@ -187,7 +187,8 @@
     return Promise.all([urm(), urm(), urm(), urm()]).then(function () { return rez; });
   }
   function inchise(e) {
-    var oprit = e && e.cod === 403;
+    // când e închis, GoatCounter refuză fără explicație, iar browserul spune doar că nu s-a putut
+    var oprit = !e || !e.cod || e.cod === 403;
     $("fara-vizite").hidden = !oprit; $("cu-vizite").hidden = true;
     if (!oprit) mesaj("Nu pot citi vizitele acum. Încearcă din nou peste câteva minute.", true);
   }
@@ -197,7 +198,7 @@
       $("a-azi").textContent = v[0].toLocaleString("ro-RO"); $("a-sapt").textContent = Math.max(v[1], v[0]).toLocaleString("ro-RO"); rezolva("vizite", "");
     }).catch(function (e) {
       $("a-azi").textContent = $("a-sapt").textContent = "–";
-      if (e.cod === 403) rezolva("vizite", "Vizitele nu se pot citi încă.", "În GoatCounter trebuie bifat „Allow adding visitor counts on your website”.", { href: "https://donmihai.goatcounter.com/settings/main", target: "_blank", rel: "noopener noreferrer", text: "Deschide setările" });
+      if (!e.cod || e.cod === 403) rezolva("vizite", "Vizitele nu se pot citi încă.", "De obicei lipsește bifa „Allow adding visitor counts on your website” din GoatCounter.", { href: "https://donmihai.goatcounter.com/settings/main", target: "_blank", rel: "noopener noreferrer", text: "Deschide setările" });
     });
   }
   function vizite() {
