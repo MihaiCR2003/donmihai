@@ -449,12 +449,30 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
     $("j-github").href = "https://github.com/MihaiCR2003/donmihai/releases/new?tag=" + encodeURIComponent((id === "…" ? "joc" : id) + "-" + Date.now().toString(36)) + "&title=" + encodeURIComponent(n || "Joc");
   }
   $("j-nume").oninput = adresa;
+  // Linkurile de YouTube: câte unul pe rând, cu un nume dacă vrea
+  var YT = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:shorts\/|embed\/|live\/|watch\?(?:[^#\s]*&)?v=))([\w-]{11})/;
+  function clipuri(pe) {
+    var d = $("j-clipuri"), L = ciorna.clipuri; d.textContent = ""; if (!L.length) L.push({ link: "", titlu: "" });
+    L.forEach(function (c, i) {
+      var n = i + 1, l = el("input", { inputmode: "url", autocomplete: "off", value: c.link, placeholder: "Linkul de YouTube", "aria-label": "Linkul videoclipului " + n });
+      l.oninput = function () {
+        var m = l.value.match(/(?:https?:\/\/|www\.)\S+?(?=https?:\/\/|[\s,;]|$)/g) || [];
+        if (m.length > 1) { L.splice.apply(L, [i, 1].concat(m.map(function (x, q) { return { link: x, titlu: q ? "" : c.titlu }; }))); clipuri(i + m.length - 1); } else c.link = l.value.trim();
+      };
+      var t = el("input", { value: c.titlu, maxlength: 80, placeholder: "Numele lui, dacă vrei", "aria-label": "Numele videoclipului " + n }); t.oninput = function () { c.titlu = t.value; };
+      var sus = el("button", { type: "button", "class": "ca-link", text: "Mută sus", "aria-label": "Mută sus videoclipul " + n, onclick: function () { L.splice(i - 1, 0, L.splice(i, 1)[0]); clipuri(i - 1); } }); sus.hidden = !i;
+      var x = el("button", { type: "button", "class": "ca-link", text: "Scoate", "aria-label": "Scoate videoclipul " + n, onclick: function () { L.splice(i, 1); clipuri(Math.max(0, i - 1)); } }); x.hidden = L.length < 2 && !c.link;
+      d.appendChild(el("div", { "class": "un-clip" }, [l, t, el("span", {}, [sus, x])]));
+    });
+    if (pe >= 0) d.children[pe].querySelector("input").focus();
+  }
+  $("j-clip-nou").onclick = function () { ciorna.clipuri.push({ link: "", titlu: "" }); clipuri(ciorna.clipuri.length - 1); };
   function deschideJoc(i) {
-    deMutat = i; ciorna = i >= 0 ? JSON.parse(JSON.stringify(date.jocuri[i])) : { id: "", nume: "", scurt: "", descriere: "", poza: "", poze: [], film: "", video: "", vertical: false, versiune: "", comenzi: "", cerinte: "", fisiere: [], ascuns: false };
+    deMutat = i; ciorna = i >= 0 ? JSON.parse(JSON.stringify(date.jocuri[i])) : { id: "", nume: "", scurt: "", descriere: "", poza: "", poze: [], film: "", clipuri: [], vertical: false, versiune: "", comenzi: "", cerinte: "", fisiere: [], ascuns: false };
     ciorna.poze = ciorna.poze || []; ciorna.fisiere = ciorna.fisiere || []; if (!ciorna.fisiere.length) ciorna.fisiere.push({ pentru: "Windows", link: "", marime: 0, sha: "" });
     ["nume", "scurt", "descriere", "versiune", "comenzi", "cerinte"].forEach(function (c) { $("j-" + c).value = ciorna[c] || ""; });
     ciorna.film = ciorna.film || ""; filmJoc();
-    $("j-video").value = ciorna.video ? (ciorna.scurt_yt ? "https://www.youtube.com/shorts/" : "https://youtu.be/") + ciorna.video : "";
+    ciorna.clipuri = (ciorna.clipuri || (ciorna.video ? [{ id: ciorna.video, inalt: ciorna.scurt_yt || (!ciorna.film && ciorna.vertical) }] : [])).map(function (c) { return { link: (c.inalt ? "https://www.youtube.com/shorts/" : "https://youtu.be/") + c.id, titlu: c.titlu || "" }; }); clipuri();
     $("joc-titlu").textContent = i >= 0 ? "Modifică: " + ciorna.nume : "Joc nou"; $("j-gasite").textContent = "";
     $("joc-form").hidden = false; $("joc-nou").hidden = true; adresa(); pozeJoc(); fisiere(); $("joc-titlu").focus(); $("joc-titlu").scrollIntoView({ block: "start" });
   }
@@ -463,14 +481,15 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
   $("j-renunta").onclick = function () { mesaj(""); inchideJoc(); $("joc-nou").focus(); };
   $("joc-form").onsubmit = function (e) {
     e.preventDefault(); if (incarca) return;
-    var v = $("j-video").value.trim(), y = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:shorts\/|embed\/|live\/|watch\?(?:[^#]*&)?v=))([\w-]{11})/.exec(v);
-    if (v && !y) { mesaj("Linkul video nu pare de YouTube. Copiază-l din butonul Distribuie.", true); $("j-video").focus(); return; }
+    var clip = [], gresit = -1;
+    ciorna.clipuri.forEach(function (c, i) { if (!c.link) return; var y = YT.exec(c.link); if (!y) { if (gresit < 0) gresit = i; return; } if (!clip.some(function (q) { return q.id === y[1]; })) clip.push({ id: y[1], inalt: /\/shorts\//.test(c.link), titlu: c.titlu.trim().replace(/\s+/g, " ") }); });
+    if (gresit >= 0) { mesaj("Linkul " + (gresit + 1) + " nu duce la un videoclip de pe YouTube. Deschide videoclipul, apasă Distribuie și copiază linkul de acolo.", true); $("j-clipuri").children[gresit].querySelector("input").focus(); return; }
     var f = ciorna.fisiere.filter(function (x) { return x.link; }), rau = f.filter(function (x) { return !/^https:\/\/\S+\.\S+/i.test(x.link); })[0];
     if (rau) { mesaj("Linkul fișierului trebuie să înceapă cu https://", true); return; }
     ["nume", "scurt", "versiune"].forEach(function (c) { ciorna[c] = $("j-" + c).value.trim().replace(/\s+/g, " "); });
     ["descriere", "comenzi", "cerinte"].forEach(function (c) { ciorna[c] = $("j-" + c).value.trim(); });
     if (!ciorna.nume || !ciorna.scurt) return;
-    ciorna.video = y ? y[1] : ""; ciorna.scurt_yt = /\/shorts\//.test(v); if (!ciorna.film) ciorna.vertical = ciorna.scurt_yt; ciorna.data = k(azi);
+    ciorna.clipuri = clip; delete ciorna.video; delete ciorna.scurt_yt; ciorna.data = k(azi);
     ciorna.fisiere = f.map(function (x) { return { pentru: x.pentru, link: x.link, marime: x.marime || 0, sha: x.sha || "" }; });
     if (deMutat >= 0) date.jocuri[deMutat] = ciorna; else { ciorna.id = idLiber(ciorna.nume); date.jocuri.unshift(ciorna); }
     inchideJoc(); jocuri(); verifica(); mesaj("Jocul e pregătit. Apasă „Salvează pe site” ca să apară."); $("mesaj").scrollIntoView({ block: "center" });

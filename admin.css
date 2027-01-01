@@ -92,3 +92,6 @@
 @media (prefers-reduced-motion:reduce){.file a,.comutator::before{transition:none}}
 .foaie-admin .buton{margin-bottom:.9rem}
 @media (max-width:560px){.un-fisier{grid-template-columns:minmax(0,1fr) auto}.un-fisier>select:first-child{grid-column:1/-1}.jocuri-admin li{grid-template-columns:auto minmax(0,1fr)}.jocuri-admin .fapte{grid-column:1/-1}.admin-nume li{flex-wrap:wrap}.admin-nume li>.cine{flex:1 1 100%}.file a,.file a:hover,.file a[aria-current]{font-size:.9rem;letter-spacing:-.01em}.zile span:last-child{text-align:right}}
+
+.clipuri{border:0;margin:1.4rem 0;padding:0;min-width:0}.clipuri legend{padding:0;font-weight:700}.un-clip{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 9.5rem;gap:.5rem .7rem;align-items:center;margin:.8rem 0}.un-clip span{display:flex;gap:1rem;justify-content:flex-end}
+@media (max-width:620px){.un-clip{grid-template-columns:minmax(0,1fr);border-bottom:2px solid var(--cerneala);padding-bottom:.8rem}}
