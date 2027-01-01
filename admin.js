@@ -332,7 +332,7 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
   function utf64(t) { var s = ""; new TextEncoder().encode(t).forEach(function (o) { s += String.fromCharCode(o); }); return btoa(s); }
   function catMB(o) { return o >= 1e9 ? (o / 1e9).toLocaleString("ro-RO", { maximumFractionDigits: 1 }) + " GB" : Math.max(1, Math.round(o / 1e6)) + " MB"; }
   // Poza e micșorată aici, în browser, apoi trimisă la GitHub
-  function trimitePoza(f, nume, lat, inalt) {
+  function pozaMica(f, lat, inalt) {
     return createImageBitmap(f).catch(function () { throw new Error("Nu pot deschide poza „" + f.name + "”. Încearcă una JPG sau PNG."); }).then(function (b) {
       var c = document.createElement("canvas"), k = inalt ? Math.max(lat / b.width, inalt / b.height) : Math.min(1, lat / b.width);
       c.width = inalt ? lat : Math.round(b.width * k); c.height = inalt || Math.round(b.height * k);
@@ -341,10 +341,35 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
     }).then(function (b) {
       return b.arrayBuffer().then(function (a) {
         var o = new Uint8Array(a), s = ""; for (var i = 0; i < o.length; i += 8192) s += String.fromCharCode.apply(null, o.subarray(i, i + 8192));
-        var cale = "img/jocuri/" + nume + "-" + Date.now().toString(36) + ".jpg";
-        return api("contents/" + cale, "PUT", { message: "Admin: poză pentru jocuri", content: btoa(s) }).then(function () { vazute[cale] = URL.createObjectURL(b); return cale; });
+        return { b64: btoa(s), url: URL.createObjectURL(b) };
       });
     });
+  }
+  function trimitePoza(f, nume, lat, inalt) {
+    return pozaMica(f, lat, inalt).then(function (p) {
+      var cale = "img/jocuri/" + nume + "-" + Date.now().toString(36) + ".jpg";
+      return api("contents/" + cale, "PUT", { message: "Admin: poză pentru jocuri", content: p.b64 }).then(function () { vazute[cale] = p.url; return cale; });
+    });
+  }
+  // Mai multe poze deodată: le trimitem pe rând, dar intră pe site într-o singură publicare
+  function punePoze(l) {
+    var main = function () { return api("git/ref/heads/main").then(function (x) { return x.object.sha; }); };
+    function pune(incercari) {
+      return main().then(function (cap) {
+        return api("git/commits/" + cap).then(function (c) { return api("git/trees", "POST", { base_tree: c.tree.sha, tree: l.map(function (p) { return { path: p.cale, mode: "100644", type: "blob", sha: p.sha }; }) }); })
+          .then(function (t) { return api("git/commits", "POST", { message: "Admin: " + nr(l.length, "poză", "poze") + " pentru jocuri", tree: t.sha, parents: [cap] }); })
+          .then(function (c) { return api("git/refs/heads/main", "PATCH", { sha: c.sha }); });
+      }).catch(function (e) { if (incercari > 1 && (e.cod === 422 || e.cod === 409)) return pune(incercari - 1); throw e; });
+    }
+    return pune(3);
+  }
+  function trimitePoze(l, nume, spune) {
+    var gata = [], rele = [], t = Date.now();
+    return l.reduce(function (p, f, i) {
+      return p.then(function () { spune(i + 1); return pozaMica(f, 1280); }).then(function (m) {
+        return api("git/blobs", "POST", { content: m.b64, encoding: "base64" }).then(function (b) { var cale = "img/jocuri/" + nume + "-" + (t + i).toString(36) + ".jpg"; vazute[cale] = m.url; gata.push({ cale: cale, sha: b.sha }); });
+      }, function () { rele.push(f.name); });
+    }, Promise.resolve()).then(function () { return gata.length ? punePoze(gata) : null; }).then(function () { return { cai: gata.map(function (p) { return p.cale; }), rele: rele }; });
   }
   function cuPoze(camp, fa) {
     camp.onchange = function () {
@@ -359,7 +384,18 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
     poze("j-poze-vezi", ciorna.poze, function (i) { ciorna.poze.splice(i, 1); pozeJoc(); });
   }
   cuPoze($("j-poza"), function (f) { var c = ciorna; return trimitePoza(f, slug($("j-nume").value) || "joc", 1200, 675).then(function (p) { c.poza = p; pozeJoc(); }); });
-  cuPoze($("j-poze"), function (f) { var c = ciorna; if (c.poze.length >= 6) return Promise.reject(new Error("Ai deja 6 poze. Scoate una ca să pui alta.")); return trimitePoza(f, (slug($("j-nume").value) || "joc") + "-poza", 1280).then(function (p) { c.poze.push(p); pozeJoc(); }); });
+  var MAX_POZE = 30;
+  $("j-poze").onchange = function () {
+    var camp = this, c = ciorna, l = [].slice.call(camp.files), loc = MAX_POZE - c.poze.length, final = ""; if (!l.length) return;
+    if (loc <= 0) { camp.value = ""; mesaj("Ai deja " + MAX_POZE + " de poze. Scoate una ca să pui alta.", true); return; }
+    var peste = Math.max(0, l.length - loc); l = l.slice(0, loc); incarca++; camp.disabled = $("j-gata").disabled = true;
+    trimitePoze(l, (slug($("j-nume").value) || "joc") + "-poza", function (i) { mesaj("Trimit poza " + i + " din " + l.length + "…"); }).then(function (x) {
+      c.poze = c.poze.concat(x.cai); if (c === ciorna) pozeJoc();
+      if (peste) final = "Au încăput " + nr(l.length, "poză", "poze") + ". Limita e de " + MAX_POZE + " la un joc.";
+      if (x.rele.length) final += (final ? " " : "") + "Nu am putut deschide: " + x.rele.join(", ") + ". Încearcă JPG sau PNG.";
+      mesaj(final, !!final);
+    }, function (e) { mesaj(e.message, true); }).then(function () { incarca--; camp.disabled = false; $("j-gata").disabled = incarca > 0; camp.value = ""; });
+  };
 
   // Videoclipul: îl verificăm aici, apoi pleacă la GitHub, cu progres
   function probaVideo(f) {
@@ -436,7 +472,9 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
   }
   $("j-cauta").onclick = function () {
     $("j-gasite").textContent = "Caut…";
+    var c = ciorna;
     cautaFisiere().then(function () {
+      if (c !== ciorna) return;
       $("j-gasite").textContent = assets.length ? "Am găsit " + nr(assets.length, "fișier", "fișiere") + ". Cel mai nou e primul." : "Nu am găsit niciun fișier. Verifică pe GitHub dacă ai apăsat Publish release și dacă arhiva s-a încărcat până la capăt.";
       var gol = ciorna.fisiere.filter(function (f) { return !f.link && !f.alt; })[0], nou = assets.filter(function (a) { return !date.jocuri.concat([ciorna]).some(function (j) { return j.fisiere.some(function (f) { return f.link === a.link; }); }); })[0];
       if (gol && nou) { gol.link = nou.link; gol.marime = nou.marime; gol.sha = nou.sha; gol.pentru = ghiceste(nou.nume); }
@@ -474,7 +512,7 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
     ciorna.film = ciorna.film || ""; filmJoc();
     ciorna.clipuri = (ciorna.clipuri || (ciorna.video ? [{ id: ciorna.video, inalt: ciorna.scurt_yt || (!ciorna.film && ciorna.vertical) }] : [])).map(function (c) { return { link: (c.inalt ? "https://www.youtube.com/shorts/" : "https://youtu.be/") + c.id, titlu: c.titlu || "" }; }); clipuri();
     $("joc-titlu").textContent = i >= 0 ? "Modifică: " + ciorna.nume : "Joc nou"; $("j-gasite").textContent = "";
-    $("joc-form").hidden = false; $("joc-nou").hidden = true; adresa(); pozeJoc(); fisiere(); $("joc-titlu").focus(); $("joc-titlu").scrollIntoView({ block: "start" });
+    $("joc-form").hidden = false; $("joc-nou").hidden = true; adresa(); pozeJoc(); fisiere(); if (!ciorna.fisiere.some(function (f) { return f.link; })) $("j-cauta").onclick(); $("joc-titlu").focus(); $("joc-titlu").scrollIntoView({ block: "start" });
   }
   function inchideJoc() { ciorna = null; $("joc-form").hidden = true; $("joc-nou").hidden = false; }
   $("joc-nou").onclick = function () { mesaj(""); deschideJoc(-1); };
@@ -492,7 +530,7 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
     ciorna.clipuri = clip; delete ciorna.video; delete ciorna.scurt_yt; ciorna.data = k(azi);
     ciorna.fisiere = f.map(function (x) { return { pentru: x.pentru, link: x.link, marime: x.marime || 0, sha: x.sha || "" }; });
     if (deMutat >= 0) date.jocuri[deMutat] = ciorna; else { ciorna.id = idLiber(ciorna.nume); date.jocuri.unshift(ciorna); }
-    inchideJoc(); jocuri(); verifica(); mesaj("Jocul e pregătit. Apasă „Salvează pe site” ca să apară."); $("mesaj").scrollIntoView({ block: "center" });
+    inchideJoc(); jocuri(); verifica(); mesaj(f.length ? "Jocul e pregătit. Apasă „Salvează pe site” ca să apară." : "Jocul e pregătit, dar nu ai ales fișierul de descărcat. Pe site va scrie „Descărcarea apare în curând”.", !f.length); $("mesaj").scrollIntoView({ block: "center" });
   };
   function jocuri() {
     var u = $("jocuri"); u.textContent = "";

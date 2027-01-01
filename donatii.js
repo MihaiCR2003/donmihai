@@ -57,7 +57,14 @@ window.DON_MIHAI = {
       "versiune": "1.0",
       "comenzi": "",
       "cerinte": "━━━━━  💻  CERINȚE MINIME (estimate)  ━━━━━\n\n• Sistem:        Windows 10, 64 de biți\n• Procesor:      Intel i5-8400 / AMD Ryzen 5 2600\n• Memorie:       8 GB RAM\n• Placă video:   GTX 1060 6 GB / RX 580 8 GB\n• Spațiu liber:  3 GB\n• Control:       tastatură și mouse\n\n\n━━━━━  🚀  CERINȚE RECOMANDATE (estimate)  ━━━━━\n\n• Sistem:        Windows 10 sau 11, 64 de biți\n• Procesor:      Intel i5-11400 / AMD Ryzen 5 5600\n• Memorie:       16 GB RAM\n• Placă video:   RTX 3070 / RX 6700 XT\n• Spațiu liber:  3 GB\n• Control:       tastatură și mouse",
-      "fisiere": [],
+      "fisiere": [
+        {
+          "pentru": "Windows",
+          "link": "https://github.com/MihaiCR2003/donmihai/releases/download/joc-myd2p46g/Porumbul.Mare.-.Windows.zip",
+          "marime": 1077284531,
+          "sha": "987ba419ad8e25cf36cbe893632aaf3124b24745e53ab19c7e76d20ac88953d9"
+        }
+      ],
       "ascuns": false,
       "data": "2027-01-01"
     }

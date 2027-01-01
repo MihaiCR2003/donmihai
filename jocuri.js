@@ -38,17 +38,24 @@
   var clip = (j.clipuri || (j.video ? [{ id: j.video, inalt: j.vertical }] : [])).filter(function (c) { return /^[\w-]{11}$/.test(c.id || ""); });
   if (/^video\/jocuri\/[\w.-]+\.(mp4|webm)$/.test(j.film || "")) clip.unshift({ film: j.film, inalt: j.vertical });
   var P = (j.poze || []).map(poza), opreste = null;
-  // Nimic nu se încarcă de la YouTube până nu apasă omul; pornește câte unul
-  function cadruVideo(c, img, text) {
+  // Merge câte unul odată. Primul pornește singur, fără sunet; celelalte se încarcă doar la apăsare
+  function cadruVideo(c, img, text, singur) {
     var d = el("div", { "class": "joc-video" + (c.inalt ? " vertical" : "") }), b = el("button", { type: "button", "aria-label": "Pornește: " + (c.titlu || text + ", " + j.nume) }, [el("img", { src: img, alt: "" }), el("span", { text: text })]);
-    b.onclick = function () {
-      if (opreste) opreste(); opreste = function () { d.textContent = ""; d.append(b); };
-      var f = c.film ? el("video", { src: c.film, controls: "", playsinline: "", poster: img }) : el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + c.id + "?autoplay=1&rel=0", title: c.titlu || "Videoclip din " + j.nume, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin" });
-      d.textContent = ""; d.append(f); f.focus(); if (c.film) { var p = f.play(); if (p) p.catch(function () {}); }
-    };
-    d.append(b); return d;
+    var sunet = singur ? el("button", { type: "button", "class": "joc-sunet", text: "Pornește sunetul" }) : null;
+    function porneste(mut) {
+      if (opreste) opreste(); opreste = function () { d.textContent = ""; d.append(b); if (sunet) sunet.hidden = true; };
+      if (sunet) sunet.hidden = !mut;
+      var f = c.film ? el("video", { src: c.film, controls: "", playsinline: "", poster: img }) : el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + c.id + "?autoplay=1&rel=0&playsinline=1" + (mut ? "&mute=1" : ""), title: c.titlu || "Videoclip din " + j.nume, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin" });
+      d.textContent = ""; if (c.film) f.muted = mut; d.append(f); if (!mut) f.focus(); if (c.film) { var p = f.play(); if (p) p.catch(function () {}); }
+    }
+    b.onclick = function () { porneste(false); }; d.append(b);
+    if (!singur) return d;
+    sunet.onclick = function () { porneste(false); }; sunet.hidden = true;
+    var net = navigator.connection || {};
+    if (!net.saveData && !matchMedia("(prefers-reduced-motion: reduce)").matches) porneste(true);
+    return el("div", { "class": "joc-prezentare" }, [d, sunet]);
   }
-  var cadru = clip.length ? cadruVideo(clip[0], poza(j.poza), "Vezi prezentarea") : el("div", { "class": "joc-video" }, [el("img", { src: poza(j.poza), alt: j.nume })]);
+  var cadru = clip.length ? cadruVideo(clip[0], poza(j.poza), "Vezi prezentarea", true) : el("div", { "class": "joc-video" }, [el("img", { src: poza(j.poza), alt: j.nume })]);
   var butoane = el("ul", { "class": "joc-fisiere" });
   (j.fisiere || []).forEach(function (f) {
     if (!bun(f.link)) return; var joaca = f.pentru === "Browser";
@@ -66,9 +73,17 @@
     M.append(el("section", {}, [el("h2", { text: "Poze din joc" }), gal]));
   }
   var texte = el("div", { "class": "joc-texte" });
+  // Textele lipite cu linii și buline devin titluri și liste adevărate
   function bloc(titlu, t, lista) {
-    var r = String(t || "").split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean); if (!r.length) return;
-    texte.append(el("section", {}, [el("h2", { text: titlu })].concat(lista ? [el("ul", {}, r.map(function (x) { return el("li", { text: x }); }))] : r.map(function (x) { return el("p", { text: x }); }))));
+    var S = el("section", {}, [el("h2", { text: titlu })]), ul = null, n = 0;
+    String(t || "").split("\n").forEach(function (x) {
+      var gol = x.replace(/[━═─—_=*\-\s]+/g, ""); if (!gol) return; n++;
+      var h = /^\s*[━═─]{2,}\s*(.+?)\s*[━═─]{2,}\s*$/.exec(x), p = /^\s*[•✔✓▪●*-]\s+(.+)$/.exec(x);
+      if (h) { ul = null; S.append(el("h3", { text: h[1].replace(/\s+/g, " ") })); return; }
+      if (!p && !lista) { ul = null; S.append(el("p", { text: x.trim().replace(/\s+/g, " ") })); return; }
+      if (!ul) { ul = el("ul"); S.append(ul); } ul.append(el("li", { text: (p ? p[1] : x).trim().replace(/\s+/g, " ") }));
+    });
+    if (n) texte.append(S);
   }
   bloc("Despre joc", j.descriere); bloc("Cum se joacă", j.comenzi, true); bloc("De ce ai nevoie", j.cerinte, true);
   var win = pe(j).indexOf("Windows") >= 0, sume = (j.fisiere || []).filter(function (f) { return /^[a-f0-9]{64}$/.test(f.sha || ""); });
