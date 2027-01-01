@@ -23,19 +23,37 @@ window.DON_MIHAI = {
       "descriere": "════════════════════════════════════════\n🌽  PORUMBUL MARE\nVersiunea 1.0  |  Windows\n════════════════════════════════════════\n\nO fermă dărăpănată. Un cuțit. Un coș.\nȘi 2.000.000 de porumbi de vândut.\n\nPieter moștenește ferma bunicului și un lan uriaș. Fiecare plantă există o singură dată: porumbul tăiat nu mai crește la loc.\n\n\n━━━━━  🚜  CE POȚI FACE  ━━━━━\n\n✔ Recoltezi cu mâna, apoi cu tractorul și combina\n✔ Cumperi roboți care lucrează pentru tine\n✔ Repari ferma și o vezi cum se transformă\n✔ Faci misiuni pentru sătenii din jur\n✔ Mergi la moară și la fierar\n✔ Ai grijă de vacă și vinzi laptele\n✔ Cauți 20 de soiuri rare, ajutat de câinele Grivei\n✔ Descoperi scrisorile bunicului\n✔ Joci ziua și noaptea, pe ploaie și pe furtună\n\n\n━━━━━  🌍  LIMBI  ━━━━━\n\nVoci:   română (generate cu AI)\nTexte:  română, engleză, germană, franceză, italiană",
       "poza": "img/jocuri/porumbul-mare-myd3a7z2.jpg",
       "poze": [
-        "img/jocuri/porumbul-mare-poza-myd3nmbo.jpg",
-        "img/jocuri/porumbul-mare-poza-myd3nnrq.jpg",
-        "img/jocuri/porumbul-mare-poza-myd3npbr.jpg",
-        "img/jocuri/porumbul-mare-poza-myd3nr3n.jpg",
-        "img/jocuri/porumbul-mare-poza-myd3nsmp.jpg",
-        "img/jocuri/porumbul-mare-poza-myd3nubi.jpg"
+        "img/jocuri/porumbul-mare-poza-mydbkdke.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdkf.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdkg.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdkh.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdki.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdkj.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdkk.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdkl.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdkm.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdkn.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdko.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdkp.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdkq.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdkr.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdks.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdkt.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdku.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdkv.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdkw.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdkx.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdky.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdkz.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdl0.jpg",
+        "img/jocuri/porumbul-mare-poza-mydbkdl1.jpg"
       ],
       "film": "",
       "clipuri": [
         {
-          "id": "bqcopBzW66w",
+          "id": "03zPq7C73-s",
           "inalt": false,
-          "titlu": "Două milioane de porumbi sau pierde ferma 🌽 Povestea completă | Porumbul Mare"
+          "titlu": "PORUMBUL MARE 🌽 Trailer oficial | Joc românesc de fermă pentru PC"
         },
         {
           "id": "87FTd8-cvek",
@@ -48,9 +66,9 @@ window.DON_MIHAI = {
           "titlu": "De la 1 la 2.000.000 de porumbi în 95 de secunde 🌽 Porumbul Mare"
         },
         {
-          "id": "03zPq7C73-s",
+          "id": "bqcopBzW66w",
           "inalt": false,
-          "titlu": "PORUMBUL MARE 🌽 Trailer oficial | Joc românesc de fermă pentru PC"
+          "titlu": "Două milioane de porumbi sau pierde ferma 🌽 Povestea completă | Porumbul Mare"
         }
       ],
       "vertical": false,
