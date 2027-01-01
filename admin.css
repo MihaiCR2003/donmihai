@@ -70,6 +70,8 @@
 .joc-form .pasi{padding-left:1.3rem}.joc-form .pasi li{margin:.45rem 0}.joc-form .butoane{margin-top:1.6rem}
 .un-fisier{display:grid;grid-template-columns:minmax(0,1fr) 9rem auto;gap:.5rem;align-items:center;margin:.7rem 0}.un-fisier>input{grid-column:1/-1}
 .mici-poze{display:flex;flex-wrap:wrap;gap:.8rem;margin:.6rem 0}.mici-poze:empty{display:none}.mici-poze figure{margin:0;width:10rem}.mici-poze img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:3px solid var(--cerneala);background:#b5c4ab}.mici-poze button{background:none;border:0;padding:.5rem 0;font:inherit;text-decoration:underline}
+.film-stare{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;font-weight:700}.film-stare progress{flex:1 1 12rem;height:1.2rem;accent-color:var(--albastru)}
+.film-vezi:empty{display:none}.film-vezi video{display:block;width:100%;max-width:26rem;border:3px solid var(--cerneala);background:#000}.film-vezi video.inalt{max-width:12rem}.alt-video{margin:.8rem 0}.alt-video summary{cursor:pointer}
 .jocuri-admin{list-style:none;margin:1rem 0 0;padding:0;border-top:2px solid var(--linie)}.jocuri-admin li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.4rem 1rem;align-items:center;padding:.8rem 0;border-bottom:2px solid var(--linie)}.jocuri-admin li.lipsa{display:block}
 .jocuri-admin label{margin:0}.jocuri-admin small{display:block;font-weight:400;font-size:1rem;color:var(--sters)}.jocuri-admin .fapte{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center}
 .registru .bifa-rand{display:flex;align-items:center;gap:.8rem}.bifa-rand label{margin:0}.registru [data-pagina=jocuri]>label{margin-top:1rem;max-width:34rem}

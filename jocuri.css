@@ -36,3 +36,4 @@
 .reclama a{display:block;border:3px solid currentColor;font-weight:700;font-size:1.2rem}.reclama img{display:block;width:100%;height:auto}.reclama span{display:block;padding:.9rem 1.1rem}
 .pag-jocuri .mare{max-width:46ch;margin:0 0 1.4rem}.pag-jocuri h1{text-wrap:balance}.jocuri-toate .mare{margin-bottom:2.2rem}
 .jocuri-acasa .jocuri-lista a{box-shadow:8px 8px 0 var(--draperie)}
+.joc-video video{object-fit:contain;background:#000}

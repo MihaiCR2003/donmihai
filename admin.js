@@ -325,7 +325,7 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
   }
 
   /* ——— Jocuri ——— */
-  var ciorna = null, deMutat = -1, assets = [], vazute = {}, incarca = 0, PENTRU = ["Windows", "Android", "Mac", "Linux", "Browser"];
+  var ciorna = null, deMutat = -1, assets = [], vazute = {}, incarca = 0, deSters = [], PENTRU = ["Windows", "Android", "Mac", "Linux", "Browser"];
   function slug(t) { return t.replace(/[șş]/gi, "s").replace(/[țţ]/gi, "t").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40); }
   function idLiber(n) { var b = slug(n) || "joc", x = b, i = 2; if (b === "index") b = x = "joc-index"; while (date.jocuri.some(function (j) { return j.id === x; })) x = b + "-" + i++; return x; }
   function sursa(p) { return vazute[p] || p; }
@@ -360,6 +360,56 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
   }
   cuPoze($("j-poza"), function (f) { var c = ciorna; return trimitePoza(f, slug($("j-nume").value) || "joc", 1200, 675).then(function (p) { c.poza = p; pozeJoc(); }); });
   cuPoze($("j-poze"), function (f) { var c = ciorna; if (c.poze.length >= 6) return Promise.reject(new Error("Ai deja 6 poze. Scoate una ca să pui alta.")); return trimitePoza(f, (slug($("j-nume").value) || "joc") + "-poza", 1280).then(function (p) { c.poze.push(p); pozeJoc(); }); });
+
+  // Videoclipul: îl verificăm aici, apoi pleacă la GitHub, cu progres
+  function probaVideo(f) {
+    return new Promise(function (ok, nu) {
+      var v = document.createElement("video"), u = URL.createObjectURL(f), t = setTimeout(rau, 20000);
+      function rau() { clearTimeout(t); URL.revokeObjectURL(u); nu(new Error("Browserul nu poate citi videoclipul. Salvează-l ca MP4 (H.264) și încearcă din nou.")); }
+      v.muted = true; v.playsInline = true; v.preload = "auto"; v.onerror = rau;
+      v.onloadeddata = function () { if (!v.videoWidth) { rau(); return; } v.onseeked = function () {
+        clearTimeout(t); var c = document.createElement("canvas"); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext("2d").drawImage(v, 0, 0);
+        c.toBlob(function (b) { ok({ url: u, vertical: v.videoHeight > v.videoWidth, cadru: b }); }, "image/jpeg", 0.9);
+      }; v.currentTime = Math.min(1.5, (v.duration || 3) / 3); };
+      v.src = u;
+    });
+  }
+  // H.265 merge pe unele telefoane, dar multe browsere arată doar ecran negru
+  function eH265(f) {
+    var M = 3e6, b = [f.slice(0, M)].concat(f.size > M ? [f.slice(-M)] : []);
+    return Promise.all(b.map(function (x) { return x.arrayBuffer(); })).then(function (l) { return l.some(function (a) { return /hvc1|hev1/.test(new TextDecoder("latin1").decode(a)); }); });
+  }
+  function trimiteFilm(f, cale, spune) {
+    return new Promise(function (ok, nu) { var c = new FileReader(); c.onerror = function () { nu(new Error("Nu pot citi fișierul. Alege-l din nou.")); }; c.onload = function () { ok(c.result.slice(c.result.indexOf(",") + 1)); }; c.readAsDataURL(f); }).then(function (b64) {
+      return new Promise(function (ok, nu) {
+        var x = new XMLHttpRequest(); x.open("PUT", REPO + "contents/" + cale);
+        x.setRequestHeader("Accept", "application/vnd.github+json"); x.setRequestHeader("Authorization", "Bearer " + cheie); x.setRequestHeader("Content-Type", "application/json");
+        x.upload.onprogress = function (e) { if (e.lengthComputable) spune(e.loaded / e.total * 100); };
+        x.onerror = function () { nu(new Error("S-a întrerupt trimiterea. Verifică internetul și alege videoul din nou.")); };
+        x.onload = function () { if (x.status >= 200 && x.status < 300) ok(cale); else nu(new Error(x.status === 401 ? "Cheia nu e bună sau a expirat." : x.status === 403 || x.status === 404 ? "Cheia nu are voie să scrie. Verifică să scrie Contents: Read and write." : x.status === 409 ? "Se salva altceva în același timp. Alege videoul din nou." : "GitHub nu a primit videoul (eroarea " + x.status + "). Încearcă unul mai mic.")); };
+        x.send(new Blob(['{"message":"Admin: video pentru jocuri","content":"', b64, '"}']));
+      });
+    });
+  }
+  function filmJoc() {
+    var d = $("j-film-vezi"); d.textContent = ""; if (!ciorna || !ciorna.film) return;
+    d.appendChild(el("video", { src: sursa(ciorna.film), controls: true, playsinline: true, preload: "metadata", "class": ciorna.vertical ? "inalt" : "" }));
+    d.appendChild(el("button", { type: "button", "class": "ca-link", text: "Scoate videoul", onclick: function () { ciorna.film = ""; filmJoc(); $("j-film").focus(); } }));
+  }
+  $("j-film").onchange = function () {
+    var camp = this, f = camp.files[0], c = ciorna; if (!f) return; mesaj("");
+    var stop = !/\.(mp4|webm)$/i.test(f.name) ? "Videoul trebuie să fie MP4. Cele de pe iPhone (.mov) se convertesc întâi." : f.size > 90e6 ? "Videoul are " + catMB(f.size) + ". Merge cel mult 90 MB, deci micșorează-l sau spune-i lui Claude să o facă." : "";
+    if (stop) { camp.value = ""; mesaj(stop, true); return; }
+    var spune = function (p) { $("j-film-bara").value = p; $("j-film-cat").textContent = p < 99.5 ? "Trimit videoul, " + Math.floor(p) + "%" : "Aproape gata, îl scrie GitHub…"; };
+    incarca++; camp.disabled = $("j-gata").disabled = true; $("j-film-stare").hidden = false; spune(0);
+    eH265(f).then(function (da) { if (da) throw new Error("Videoul e în format H.265, care nu se vede în multe browsere. Exportă-l ca H.264 sau spune-i lui Claude să-l convertească."); return probaVideo(f); }).then(function (p) {
+      var cale = "video/jocuri/" + (slug($("j-nume").value) || "joc") + "-" + Date.now().toString(36) + (/webm$/i.test(f.name) ? ".webm" : ".mp4");
+      return trimiteFilm(f, cale, spune).then(function () {
+        vazute[cale] = p.url; c.film = cale; c.vertical = p.vertical; if (c === ciorna) filmJoc();
+        if (!c.poza && p.cadru) return trimitePoza(p.cadru, slug($("j-nume").value) || "joc", 1200, 675).then(function (x) { c.poza = x; pozeJoc(); });
+      });
+    }).catch(function (e) { mesaj(e.message, true); }).then(function () { incarca--; camp.disabled = false; $("j-gata").disabled = incarca > 0; camp.value = ""; $("j-film-stare").hidden = true; });
+  };
 
   // Fișierele puse pe GitHub, la Releases
   function cautaFisiere() {
@@ -400,10 +450,11 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
   }
   $("j-nume").oninput = adresa;
   function deschideJoc(i) {
-    deMutat = i; ciorna = i >= 0 ? JSON.parse(JSON.stringify(date.jocuri[i])) : { id: "", nume: "", scurt: "", descriere: "", poza: "", poze: [], video: "", vertical: false, versiune: "", comenzi: "", cerinte: "", fisiere: [], ascuns: false };
+    deMutat = i; ciorna = i >= 0 ? JSON.parse(JSON.stringify(date.jocuri[i])) : { id: "", nume: "", scurt: "", descriere: "", poza: "", poze: [], film: "", video: "", vertical: false, versiune: "", comenzi: "", cerinte: "", fisiere: [], ascuns: false };
     ciorna.poze = ciorna.poze || []; ciorna.fisiere = ciorna.fisiere || []; if (!ciorna.fisiere.length) ciorna.fisiere.push({ pentru: "Windows", link: "", marime: 0, sha: "" });
     ["nume", "scurt", "descriere", "versiune", "comenzi", "cerinte"].forEach(function (c) { $("j-" + c).value = ciorna[c] || ""; });
-    $("j-video").value = ciorna.video ? (ciorna.vertical ? "https://www.youtube.com/shorts/" : "https://youtu.be/") + ciorna.video : "";
+    ciorna.film = ciorna.film || ""; filmJoc();
+    $("j-video").value = ciorna.video ? (ciorna.scurt_yt ? "https://www.youtube.com/shorts/" : "https://youtu.be/") + ciorna.video : "";
     $("joc-titlu").textContent = i >= 0 ? "Modifică: " + ciorna.nume : "Joc nou"; $("j-gasite").textContent = "";
     $("joc-form").hidden = false; $("joc-nou").hidden = true; adresa(); pozeJoc(); fisiere(); $("joc-titlu").focus(); $("joc-titlu").scrollIntoView({ block: "start" });
   }
@@ -419,7 +470,7 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
     ["nume", "scurt", "versiune"].forEach(function (c) { ciorna[c] = $("j-" + c).value.trim().replace(/\s+/g, " "); });
     ["descriere", "comenzi", "cerinte"].forEach(function (c) { ciorna[c] = $("j-" + c).value.trim(); });
     if (!ciorna.nume || !ciorna.scurt) return;
-    ciorna.video = y ? y[1] : ""; ciorna.vertical = /\/shorts\//.test(v); ciorna.data = k(azi);
+    ciorna.video = y ? y[1] : ""; ciorna.scurt_yt = /\/shorts\//.test(v); if (!ciorna.film) ciorna.vertical = ciorna.scurt_yt; ciorna.data = k(azi);
     ciorna.fisiere = f.map(function (x) { return { pentru: x.pentru, link: x.link, marime: x.marime || 0, sha: x.sha || "" }; });
     if (deMutat >= 0) date.jocuri[deMutat] = ciorna; else { ciorna.id = idLiber(ciorna.nume); date.jocuri.unshift(ciorna); }
     inchideJoc(); jocuri(); verifica(); mesaj("Jocul e pregătit. Apasă „Salvează pe site” ca să apară."); $("mesaj").scrollIntoView({ block: "center" });
@@ -499,9 +550,11 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
     new TextEncoder().encode("/* Se completează din pagina de admin. */\nwindow.DON_MIHAI = " + t + ";\n").forEach(function (o) { s += String.fromCharCode(o); });
     b.disabled = true; $("renunta").hidden = true; $("stare").textContent = "Salvez…"; mesaj("");
     paginiJocuri().then(function () { return api(FISIER, "PUT", { message: ceSaSchimbat(), content: btoa(s), sha: sha }); }).then(function (x) {
-      sha = x.content.sha; salvat = t; verifica();
+      var filme = function (q) { return JSON.parse(q).jocuri.map(function (j) { return j.film; }).filter(Boolean); }, inainte = filme(salvat);
+      sha = x.content.sha; salvat = t; verifica(); deSters = inainte.filter(function (p) { return filme(t).indexOf(p) < 0; });
       if (text() === salvat) { $("salvare").hidden = false; $("salveaza").hidden = $("renunta").hidden = true; $("stare").textContent = "Salvat. Se publică pe site…"; }
-      publicare(x.commit && x.commit.sha, 0);
+      // întâi scoatem videoclipurile rămase fără joc, ca să nu umple site-ul
+      return deSters.reduce(function (p, cale) { return p.then(function (ult) { return api("contents/video/jocuri").then(function (l) { var f = l.filter(function (q) { return q.path === cale; })[0]; return f ? api("contents/" + cale, "DELETE", { message: "Admin: scoate un video nefolosit", sha: f.sha }).then(function (y) { return y.commit.sha; }) : ult; }).catch(function () { return ult; }); }); }, Promise.resolve(x.commit && x.commit.sha)).then(function (ult) { publicare(ult, 0); });
     }).catch(function (e) { b.disabled = false; $("renunta").hidden = false; $("stare").textContent = "Nu s-a salvat"; mesaj(e.message, true); });
   };
   $("renunta").onclick = function () { date = JSON.parse(salvat); inchideJoc(); arata(); };

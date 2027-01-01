@@ -35,12 +35,13 @@
   if (!j) { M.append(el("h1", { text: "Jocul nu e disponibil acum" }), el("p", { "class": "mare" }, [el("a", { href: "jocuri/", text: "Vezi celelalte jocuri" })])); return; }
 
   // Sus: videoul (sau poza) și ce îți trebuie ca să joci
-  var cadru = el("div", { "class": "joc-video" + (j.video && j.vertical ? " vertical" : "") });
-  if (/^[\w-]{11}$/.test(j.video || "")) {
+  var film = /^video\/jocuri\/[\w.-]+\.(mp4|webm)$/.test(j.film || "") ? j.film : "", yt = !film && /^[\w-]{11}$/.test(j.video || "") ? j.video : "";
+  var cadru = el("div", { "class": "joc-video" + ((film || yt) && j.vertical ? " vertical" : "") });
+  if (film || yt) {
     var b = el("button", { type: "button", "aria-label": "Pornește videoclipul de prezentare: " + j.nume }, [el("img", { src: poza(j.poza), alt: "" }), el("span", { text: "Vezi prezentarea" })]);
     b.onclick = function () {
-      var f = el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + j.video + "?autoplay=1&rel=0", title: "Prezentare: " + j.nume, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin" });
-      cadru.textContent = ""; cadru.append(f); f.focus();
+      var f = film ? el("video", { src: film, controls: "", playsinline: "", poster: poza(j.poza) }) : el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + yt + "?autoplay=1&rel=0", title: "Prezentare: " + j.nume, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin" });
+      cadru.textContent = ""; cadru.append(f); f.focus(); if (film) { var p = f.play(); if (p) p.catch(function () {}); }
     };
     cadru.append(b);
   } else cadru.append(el("img", { src: poza(j.poza), alt: j.nume }));
@@ -50,7 +51,7 @@
     butoane.append(el("li", {}, [el("a", { "class": "buton", href: f.link, rel: "noopener", target: joaca ? "_blank" : null, text: joaca ? "Joacă în browser" : "Descarcă pentru " + f.pentru }), el("small", { text: [marime(f.marime), "de pe " + gazda(f.link)].filter(Boolean).join(", ") })]));
   });
   var info = el("div", { "class": "joc-info" }, [el("h1", { text: j.nume }), el("p", { "class": "mare", text: j.scurt || "" }), butoane.children.length ? butoane : el("p", { "class": "curand", text: "Descărcarea apare în curând." }),
-    j.versiune || j.data ? el("p", { "class": "mic", text: [j.versiune ? "Versiunea " + j.versiune : "", j.data ? "actualizat pe " + new Date(j.data + "T12:00").toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" }) : ""].filter(Boolean).join(", ") }) : null]);
+    j.versiune || j.data ? el("p", { "class": "mic", text: [j.versiune ? "Versiunea " + j.versiune : "", j.data ? (j.versiune ? "actualizat pe " : "Actualizat pe ") + new Date(j.data + "T12:00").toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" }) : ""].filter(Boolean).join(", ") }) : null]);
   M.append(el("div", { "class": "joc-sus" }, [cadru, info]));
 
   var P = (j.poze || []).map(poza);
