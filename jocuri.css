@@ -1,0 +1,38 @@
+/* Jocurile: secțiunea de pe prima pagină, lista și pagina unui joc */
+.jocuri-acasa{background:var(--visin-adanc);padding:clamp(3.5rem,8vw,6rem) var(--margine)}
+.cap-jocuri{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem 2rem;margin-bottom:1.8rem}.cap-jocuri p{margin:0;font-weight:700}
+.jocuri-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:clamp(1.4rem,3vw,2.4rem)}
+.jocuri-lista li{max-width:44rem}
+.jocuri-lista a{display:block;height:100%;background:var(--os);color:var(--cerneala);text-decoration:none;border:4px solid var(--cerneala);box-shadow:8px 8px 0 var(--visin-adanc)}
+.jocuri-lista a:hover strong{text-decoration:underline;text-decoration-thickness:3px}
+.jocuri-lista a:focus-visible{outline:4px solid var(--galben);outline-offset:4px}
+.jocuri-lista img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:4px solid var(--cerneala)}
+.jocuri-lista a>span{display:grid;gap:.35rem;padding:1.1rem 1.3rem 1.3rem}
+.jocuri-lista strong{font:400 1.7rem/1.1 Bevan,Rockwell,Georgia,serif}.jocuri-lista small{font-size:1rem;font-weight:700}
+.pag-jocuri .bara [hidden]{display:none}
+.jocuri-toate,.joc{padding:clamp(2rem,5vw,4rem) var(--margine) clamp(3.5rem,8vw,6rem);max-width:84rem;margin:0 auto}
+.jocuri-toate h1{margin-bottom:.8rem}.jocuri-toate>.mare{margin-bottom:2.2rem}
+.joc-sus{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.6rem,4vw,3.6rem);align-items:center}
+.joc-video{position:relative;aspect-ratio:16/9;background:#000;border:5px solid var(--cerneala);box-shadow:10px 10px 0 var(--visin-adanc)}
+.joc-video.vertical{aspect-ratio:9/16;max-height:80vh;justify-self:center;max-width:100%}
+.joc-video>*{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0}
+.joc-video img{width:100%;height:100%;object-fit:cover;display:block}
+.joc-video button{cursor:pointer;background:none;color:inherit}
+.joc-video button span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;display:flex;align-items:center;gap:.7em;background:var(--galben);color:var(--cerneala);border:3px solid var(--cerneala);font:700 1.15rem/1.2 'Zilla Slab',Georgia,serif;padding:.8em 1.2em}
+.joc-video button span::before{content:"";border:solid transparent;border-width:.5em 0 .5em .85em;border-left-color:currentColor}
+.joc-video button:hover span{background:#ffe06a}.joc-video button:focus-visible{outline:4px solid var(--galben);outline-offset:6px}
+.joc-info h1{font-size:clamp(2.2rem,5vw,3.9rem);overflow-wrap:break-word;margin-bottom:.8rem}
+.joc-fisiere{list-style:none;margin:1.5rem 0 1rem;padding:0;display:grid;gap:1rem;justify-items:start}
+.joc-fisiere small{display:block;font-size:1rem;margin-top:.55rem}
+.curand{font-weight:700;color:var(--galben)}
+.joc h2{margin:clamp(2.6rem,6vw,4.2rem) 0 1.1rem;font-size:clamp(1.6rem,3.4vw,2.3rem)}
+.joc-poze{list-style:none;margin:0;padding:0 0 1rem;display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory}
+.joc-poze li{flex:0 0 min(80%,30rem);scroll-snap-align:start}.joc-poze a{display:block;border:4px solid var(--cerneala)}
+.joc-poze img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.joc-texte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:0 clamp(2rem,5vw,4.5rem)}
+.joc-texte section:first-child{grid-row:span 2}.joc-texte p,.joc-texte ul{max-width:62ch}.joc-texte li{margin:.35rem 0}.joc-texte code{overflow-wrap:anywhere;font-size:.95rem}
+@media (max-width:819px){.joc-sus{grid-template-columns:minmax(0,1fr)}}
+.reclama{margin-top:clamp(2.6rem,6vw,4.2rem);max-width:44rem}.reclama small{display:block;font-size:1rem;margin-bottom:.4rem}
+.reclama a{display:block;border:3px solid currentColor;font-weight:700;font-size:1.2rem}.reclama img{display:block;width:100%;height:auto}.reclama span{display:block;padding:.9rem 1.1rem}
+.pag-jocuri .mare{max-width:46ch;margin:0 0 1.4rem}.pag-jocuri h1{text-wrap:balance}.jocuri-toate .mare{margin-bottom:2.2rem}
+.jocuri-acasa .jocuri-lista a{box-shadow:8px 8px 0 var(--draperie)}

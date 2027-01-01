@@ -1,0 +1,74 @@
+// Jocurile: lista, pagina fiecărui joc și linkul din meniu. Datele vin din donatii.js, completat din admin.
+(function () {
+  "use strict";
+  var toate = (window.DON_MIHAI || {}).jocuri, L = (Array.isArray(toate) ? toate : []).filter(function (j) { return j && j.id && j.nume && !j.ascuns; });
+  function el(t, a, c) { var e = document.createElement(t); Object.keys(a || {}).forEach(function (n) { if (n === "text") e.textContent = a[n]; else if (a[n] != null && a[n] !== false) e.setAttribute(n, a[n]); }); (c || []).forEach(function (x) { if (x) e.append(x); }); return e; }
+  function bun(u) { return /^https:\/\//i.test(u || "") ? u : ""; }
+  function poza(p) { return /^img\/jocuri\/[\w.-]+$/.test(p || "") ? p : "img/og.jpg"; }
+  function marime(o) { return !o ? "" : o >= 1e9 ? (o / 1e9).toLocaleString("ro-RO", { maximumFractionDigits: 1 }) + " GB" : Math.max(1, Math.round(o / 1e6)) + " MB"; }
+  function gazda(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
+  var pe = function (j) { return (j.fisiere || []).map(function (f) { return f.pentru; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }); };
+
+  // Reclama pusă din admin: o poză sau un text cu link, fără urmărire
+  function reclama(unde) {
+    var r = (window.DON_MIHAI || {}).reclama; if (!r || !r.pornita || !bun(r.link) || !(r.text || r.poza)) return;
+    unde.append(el("aside", { "class": "reclama", "aria-label": "Reclamă" }, [el("small", { text: "Reclamă" }), el("a", { href: r.link, target: "_blank", rel: "sponsored noopener" }, [r.poza ? el("img", { src: poza(r.poza), alt: r.text || "Reclamă" }) : null, r.text ? el("span", { text: r.text }) : null])]));
+  }
+
+  if (L.length) document.querySelectorAll("[data-jocuri]").forEach(function (x) { x.hidden = false; });
+
+  var ul = document.getElementById("lista-jocuri");
+  if (ul) {
+    L.slice(0, +ul.getAttribute("data-cate") || 999).forEach(function (j) {
+      ul.append(el("li", {}, [el("a", { href: "jocuri/" + encodeURIComponent(j.id) }, [
+        el("img", { src: poza(j.poza), alt: "", width: 1200, height: 675, loading: "lazy" }),
+        el("span", {}, [el("strong", { text: j.nume }), el("span", { text: j.scurt || "" }), pe(j).length ? el("small", { text: pe(j).join(", ") }) : null])])]));
+    });
+    var gol = document.getElementById("fara-jocuri"); if (gol) gol.hidden = L.length > 0;
+  }
+
+  var T = document.querySelector(".jocuri-toate"); if (T && L.length) reclama(T);
+
+  var M = document.getElementById("joc"); if (!M) return;
+  var id = document.body.getAttribute("data-joc"), j = L.filter(function (x) { return x.id === id; })[0];
+  M.textContent = "";
+  if (!j) { M.append(el("h1", { text: "Jocul nu e disponibil acum" }), el("p", { "class": "mare" }, [el("a", { href: "jocuri/", text: "Vezi celelalte jocuri" })])); return; }
+
+  // Sus: videoul (sau poza) și ce îți trebuie ca să joci
+  var cadru = el("div", { "class": "joc-video" + (j.video && j.vertical ? " vertical" : "") });
+  if (/^[\w-]{11}$/.test(j.video || "")) {
+    var b = el("button", { type: "button", "aria-label": "Pornește videoclipul de prezentare: " + j.nume }, [el("img", { src: poza(j.poza), alt: "" }), el("span", { text: "Vezi prezentarea" })]);
+    b.onclick = function () {
+      var f = el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + j.video + "?autoplay=1&rel=0", title: "Prezentare: " + j.nume, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin" });
+      cadru.textContent = ""; cadru.append(f); f.focus();
+    };
+    cadru.append(b);
+  } else cadru.append(el("img", { src: poza(j.poza), alt: j.nume }));
+  var butoane = el("ul", { "class": "joc-fisiere" });
+  (j.fisiere || []).forEach(function (f) {
+    if (!bun(f.link)) return; var joaca = f.pentru === "Browser";
+    butoane.append(el("li", {}, [el("a", { "class": "buton", href: f.link, rel: "noopener", target: joaca ? "_blank" : null, text: joaca ? "Joacă în browser" : "Descarcă pentru " + f.pentru }), el("small", { text: [marime(f.marime), "de pe " + gazda(f.link)].filter(Boolean).join(", ") })]));
+  });
+  var info = el("div", { "class": "joc-info" }, [el("h1", { text: j.nume }), el("p", { "class": "mare", text: j.scurt || "" }), butoane.children.length ? butoane : el("p", { "class": "curand", text: "Descărcarea apare în curând." }),
+    j.versiune || j.data ? el("p", { "class": "mic", text: [j.versiune ? "Versiunea " + j.versiune : "", j.data ? "actualizat pe " + new Date(j.data + "T12:00").toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" }) : ""].filter(Boolean).join(", ") }) : null]);
+  M.append(el("div", { "class": "joc-sus" }, [cadru, info]));
+
+  var P = (j.poze || []).map(poza);
+  if (P.length) {
+    var gal = el("ul", { "class": "joc-poze", tabindex: "0", "aria-label": "Poze din joc" }); P.forEach(function (p, i) { gal.append(el("li", {}, [el("a", { href: p, target: "_blank", rel: "noopener" }, [el("img", { src: p, alt: "Poza " + (i + 1) + " din " + j.nume, loading: "lazy" })])])); });
+    M.append(el("section", {}, [el("h2", { text: "Poze din joc" }), gal]));
+  }
+  var texte = el("div", { "class": "joc-texte" });
+  function bloc(titlu, t, lista) {
+    var r = String(t || "").split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean); if (!r.length) return;
+    texte.append(el("section", {}, [el("h2", { text: titlu })].concat(lista ? [el("ul", {}, r.map(function (x) { return el("li", { text: x }); }))] : r.map(function (x) { return el("p", { text: x }); }))));
+  }
+  bloc("Despre joc", j.descriere); bloc("Cum se joacă", j.comenzi, true); bloc("De ce ai nevoie", j.cerinte, true);
+  var win = pe(j).indexOf("Windows") >= 0, sume = (j.fisiere || []).filter(function (f) { return /^[a-f0-9]{64}$/.test(f.sha || ""); });
+  if (win || sume.length) texte.append(el("section", {}, [el("h2", { text: "Înainte să instalezi" }),
+    win ? el("p", { text: "Jocul e făcut de un singur om și nu are semnătură digitală, așa că Windows poate afișa un avertisment. Descarcă-l numai de pe pagina asta." }) : null,
+    sume.length ? el("details", {}, [el("summary", { text: "Amprenta fișierului (SHA-256)" }), el("ul", {}, sume.map(function (f) { return el("li", {}, [f.pentru + ": ", el("code", { text: f.sha })]); }))]) : null]));
+  if (texte.children.length) M.append(texte);
+  if ((window.DON_MIHAI || {}).revolut) M.append(el("section", { "class": "joc-umar" }, [el("h2", { text: "Ți-a plăcut jocul?" }), el("p", { text: "Cine pune umărul intră în carnetul familiei și nu e uitat." }), el("p", {}, [el("a", { "class": "buton", href: "./#sustine", text: "Vezi carnetul" })])]));
+  reclama(M);
+})();

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NUME}} | Jocuri Don Mihai</title>
+<meta name="description" content="{{SCURT}}">
+<link rel="canonical" href="https://mihaicr.ro/jocuri/{{ID}}">
+<meta name="theme-color" content="#3b0d12">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:title" content="{{NUME}} | Jocuri Don Mihai">
+<meta property="og:description" content="{{SCURT}}">
+<meta property="og:url" content="https://mihaicr.ro/jocuri/{{ID}}">
+<meta property="og:image" content="{{POZA}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="img/icon-180.png?v=2">
+<link rel="preload" href="fonts/bevan-ro-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="jocuri.css">
+<script src="donatii.js" defer></script>
+<script src="jocuri.js" defer></script>
+<script src="sus.js" defer></script>
+</head>
+<body class="pag-jocuri" data-joc="{{ID}}">
+<header class="bara">
+  <a class="marca" href="./">Don Mihai</a>
+  <nav aria-label="Meniu"><a href="carte">Cartea</a><a href="sustinatori">Susținătorii</a><a href="jocuri/">Jocuri</a></nav>
+  <form role="search" action="carte" class="cauta"><label class="ascuns" for="q">Caută în carte</label><input id="q" name="q" type="search" placeholder="Caută în carte" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="Caută"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></form>
+</header>
+<main id="joc" class="joc">
+  <h1>{{NUME}}</h1>
+  <p class="mare">{{SCURT}}</p>
+</main>
+<footer>
+  <p><a href="./">Don Mihai</a>, <a href="jocuri/">toate jocurile</a>, <a href="https://www.instagram.com/suntd.m/" rel="noopener">Instagram</a></p>
+  <p>Jocuri făcute de Mihai. Ai găsit o problemă? Scrie pe Instagram, la @suntd.m.</p>
+</footer>
+<script data-goatcounter="https://donmihai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
