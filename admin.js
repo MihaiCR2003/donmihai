@@ -530,7 +530,8 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
     ciorna.clipuri = clip; delete ciorna.video; delete ciorna.scurt_yt; ciorna.data = k(azi);
     ciorna.fisiere = f.map(function (x) { return { pentru: x.pentru, link: x.link, marime: x.marime || 0, sha: x.sha || "" }; });
     if (deMutat >= 0) date.jocuri[deMutat] = ciorna; else { ciorna.id = idLiber(ciorna.nume); date.jocuri.unshift(ciorna); }
-    inchideJoc(); jocuri(); verifica(); mesaj(f.length ? "Jocul e pregătit. Apasă „Salvează pe site” ca să apară." : "Jocul e pregătit, dar nu ai ales fișierul de descărcat. Pe site va scrie „Descărcarea apare în curând”.", !f.length); $("mesaj").scrollIntoView({ block: "center" });
+    var ascuns = ciorna.ascuns; inchideJoc(); jocuri(); verifica(); $("salveaza").onclick();
+    if (lucreaza) mesaj(ascuns ? "Salvez jocul. E ascuns, deci nu apare pe site până nu îl pornești." : f.length ? "Public jocul acum. În vreun minut îl vezi pe site." : "Public jocul fără fișier de descărcat. Pe site va scrie „Descărcarea apare în curând”.", !f.length && !ascuns); $("mesaj").scrollIntoView({ block: "center" });
   };
   function jocuri() {
     var u = $("jocuri"); u.textContent = "";
@@ -599,20 +600,47 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
     [["donatori", "susținători"], ["jocuri", "jocuri"], ["reclama", "reclamă"], ["indiciu", "indiciu"], ["cartePana", "carte"], ["ascunse", "ce se vede"], ["teme_oprite", "teme"], ["efect", "teme"], ["banda", "banda"], ["revolut", "Revolut"]].forEach(function (x) { if (JSON.stringify(v[x[0]]) !== JSON.stringify(n[x[0]]) && r.indexOf(x[1]) < 0) r.push(x[1]); });
     return "Admin: " + (r.join(", ") || "actualizare");
   }
+  // Dacă datele s-au schimbat între timp din altă parte, păstrăm și modificările de acolo, și pe cele de aici
+  function imbina(baza, ei, eu) {
+    var S = JSON.stringify, ob = function (x) { return x && typeof x === "object" && !Array.isArray(x); }, cuId = function (x) { return Array.isArray(x) && x.every(function (y) { return ob(y) && y.id; }); };
+    if (S(eu) === S(baza)) return ei; if (S(ei) === S(baza) || S(ei) === S(eu)) return eu;
+    if (ob(baza) && ob(ei) && ob(eu)) {
+      var o = {}; Object.keys(Object.assign({}, eu, ei)).forEach(function (k) { var v = imbina(baza[k], ei[k], eu[k]); if (v !== undefined) o[k] = v; }); return o;
+    }
+    if (cuId(baza) && cuId(ei) && cuId(eu)) {
+      var g = function (l, id) { return l.filter(function (x) { return x.id === id; })[0]; };
+      return eu.concat(ei.filter(function (x) { return !g(eu, x.id); })).map(function (x) { return imbina(g(baza, x.id), g(ei, x.id), g(eu, x.id)); }).filter(Boolean);
+    }
+    if (Array.isArray(eu) || Array.isArray(ei)) { var e = new Error("Aceeași listă a fost schimbată și din altă parte. Reîncarcă pagina și scrie din nou modificarea."); e.cod = 409; throw e; }
+    return eu;
+  }
+  function laZi() {
+    return api(FISIER).then(function (x) {
+      if (x.sha === sha) return;
+      var ei = citeste(x.content), baza = JSON.parse(salvat), eu = date;
+      ["jocuri", "reclama"].forEach(function (k) { if (ei[k] === undefined) ei[k] = baza[k]; });
+      date = imbina(baza, ei, eu); var t = date; date = ei; salvat = text(); date = t; sha = x.sha; if ($("joc-form").hidden) jocuri();
+    });
+  }
+  var lucreaza = false, iar = false;
   $("salveaza").onclick = function () {
+    if (lucreaza) { iar = true; return; }
     if (date.revolut && !/^[a-z0-9_.-]+$/i.test(date.revolut)) { history.pushState(null, "", "#setari"); deschide("setari", "rev"); mesaj("Numele Revolut nu pare corect. Scrie doar partea de după revolut.me/", true); return; }
-    if (!$("joc-form").hidden) { history.pushState(null, "", "#jocuri"); deschide("jocuri", "j-gata"); mesaj("Ai un joc început. Apasă „Gata” sau „Renunță” la el, apoi salvează.", true); return; }
+    if (!$("joc-form").hidden) { history.pushState(null, "", "#jocuri"); deschide("jocuri", "j-gata"); mesaj("Ai un joc început. Apasă „Publică jocul” sau „Renunță” la el.", true); return; }
     if (date.reclama.pornita && !/^https:\/\/\S+\.\S+/i.test(date.reclama.link)) { history.pushState(null, "", "#jocuri"); deschide("jocuri", "r-link"); mesaj("Reclama are nevoie de un link care începe cu https://", true); return; }
-    var t = text(), s = "", b = this;
-    new TextEncoder().encode("/* Se completează din pagina de admin. */\nwindow.DON_MIHAI = " + t + ";\n").forEach(function (o) { s += String.fromCharCode(o); });
+    if (text() === salvat) { mesaj("Nu ai schimbat nimic."); return; }
+    var t, s = "", b = $("salveaza"); lucreaza = true;
     b.disabled = true; $("renunta").hidden = true; $("stare").textContent = "Salvez…"; mesaj("");
-    paginiJocuri().then(function () { return api(FISIER, "PUT", { message: ceSaSchimbat(), content: btoa(s), sha: sha }); }).then(function (x) {
+    laZi().then(function () {
+      t = text(); new TextEncoder().encode("/* Se completează din pagina de admin. */\nwindow.DON_MIHAI = " + t + ";\n").forEach(function (o) { s += String.fromCharCode(o); });
+      return paginiJocuri();
+    }).then(function () { return api(FISIER, "PUT", { message: ceSaSchimbat(), content: btoa(s), sha: sha }); }).then(function (x) {
       var filme = function (q) { return JSON.parse(q).jocuri.map(function (j) { return j.film; }).filter(Boolean); }, inainte = filme(salvat);
       sha = x.content.sha; salvat = t; verifica(); deSters = inainte.filter(function (p) { return filme(t).indexOf(p) < 0; });
       if (text() === salvat) { $("salvare").hidden = false; $("salveaza").hidden = $("renunta").hidden = true; $("stare").textContent = "Salvat. Se publică pe site…"; }
       // întâi scoatem videoclipurile rămase fără joc, ca să nu umple site-ul
       return deSters.reduce(function (p, cale) { return p.then(function (ult) { return api("contents/video/jocuri").then(function (l) { var f = l.filter(function (q) { return q.path === cale; })[0]; return f ? api("contents/" + cale, "DELETE", { message: "Admin: scoate un video nefolosit", sha: f.sha }).then(function (y) { return y.commit.sha; }) : ult; }).catch(function () { return ult; }); }); }, Promise.resolve(x.commit && x.commit.sha)).then(function (ult) { publicare(ult, 0); });
-    }).catch(function (e) { b.disabled = false; $("renunta").hidden = false; $("stare").textContent = "Nu s-a salvat"; mesaj(e.message, true); });
+    }).catch(function (e) { b.disabled = false; $("renunta").hidden = false; $("stare").textContent = "Nu s-a salvat"; mesaj(e.message, true); }).then(function () { lucreaza = false; if (iar) { iar = false; if (text() !== salvat) $("salveaza").onclick(); } });
   };
   $("renunta").onclick = function () { date = JSON.parse(salvat); inchideJoc(); arata(); };
 
