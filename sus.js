@@ -1,3 +1,5 @@
+/* Adresa curată, fără .html, și pentru linkurile vechi */
+try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname)) history.replaceState(history.state, "", location.pathname.replace(/(index)?\.html$/, "") + location.search + location.hash); } catch (e) {}
 // Butonul care te duce înapoi sus
 (function () {
   "use strict";

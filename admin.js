@@ -1,3 +1,5 @@
+/* Adresa curată, fără .html, și pentru linkurile vechi */
+try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname)) history.replaceState(history.state, "", location.pathname.replace(/(index)?\.html$/, "") + location.search + location.hash); } catch (e) {}
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -344,7 +346,7 @@
   $("salveaza").onclick = function () {
     if (date.revolut && !/^[a-z0-9_.-]+$/i.test(date.revolut)) { history.pushState(null, "", "#setari"); deschide("setari", "rev"); mesaj("Numele Revolut nu pare corect. Scrie doar partea de după revolut.me/", true); return; }
     var t = text(), s = "", b = this;
-    new TextEncoder().encode("/* Se completează din pagina admin.html. */\nwindow.DON_MIHAI = " + t + ";\n").forEach(function (o) { s += String.fromCharCode(o); });
+    new TextEncoder().encode("/* Se completează din pagina de admin. */\nwindow.DON_MIHAI = " + t + ";\n").forEach(function (o) { s += String.fromCharCode(o); });
     b.disabled = true; $("renunta").hidden = true; $("stare").textContent = "Salvez…"; mesaj("");
     api(FISIER, "PUT", { message: ceSaSchimbat(), content: btoa(s), sha: sha }).then(function (x) {
       sha = x.content.sha; salvat = t; verifica();

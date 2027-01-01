@@ -25,7 +25,7 @@
 <script src="site.js?v=10" defer></script>
 <script src="miscare.js?v=5" defer></script>
 <script src="anotimp.js?v=3" defer></script>
-<script src="sus.js?v=1" defer></script>
+<script src="sus.js?v=2" defer></script>
 </head>
 <body>
 <a class="sari" href="#continut">Sari la conținut</a>
@@ -37,8 +37,8 @@
 
 <header class="bara">
   <a class="marca" href="./">Don Mihai</a>
-  <nav aria-label="Meniu"><a href="carte.html">Cartea</a><a href="sustinatori.html">Susținătorii</a></nav>
-  <form role="search" action="carte.html" class="cauta"><label class="ascuns" for="q">Caută în carte</label><input id="q" name="q" type="search" placeholder="Caută în carte" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="Caută"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></form>
+  <nav aria-label="Meniu"><a href="carte">Cartea</a><a href="sustinatori">Susținătorii</a></nav>
+  <form role="search" action="carte" class="cauta"><label class="ascuns" for="q">Caută în carte</label><input id="q" name="q" type="search" placeholder="Caută în carte" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="Caută"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></form>
 </header>
 
 <main id="continut">
@@ -52,7 +52,7 @@
     <p class="mare">Un serial mafiot desenat, în care voi alegeți ce urmează.</p>
     <p class="butoane">
       <a class="buton" href="#sustine">Intră în familie</a>
-      <a class="legatura" href="carte.html">Răsfoiește cartea</a>
+      <a class="legatura" href="carte">Răsfoiește cartea</a>
       <a class="legatura" href="#grup">Grupul familiei</a>
     </p>
     <p class="vizite" id="vizite" hidden></p>
@@ -82,7 +82,7 @@
     <ol>
       <li>Susții serialul pe Revolut, cu cât vrei tu.</li>
       <li>La mesaj scrii <strong>Don Mihai</strong> și numele sau porecla pe care vrei să apară.</li>
-      <li>Primii trei susținători ai săptămânii, după sumă, apar la finalul videoclipului și în carnetul de aici. Numele și suma rămân în <a href="sustinatori.html">lista susținătorilor</a>.</li>
+      <li>Primii trei susținători ai săptămânii, după sumă, apar la finalul videoclipului și în carnetul de aici. Numele și suma rămân în <a href="sustinatori">lista susținătorilor</a>.</li>
     </ol>
     <p>Preferi să rămâi în umbră? Nu scrie niciun nume la mesaj.</p>
     <p class="doneaza"><a class="buton" id="revolut" hidden rel="noopener">Susține pe Revolut</a><span id="revolut-lipsa" class="curand">Linkul de Revolut va fi pus aici în curând.</span></p>
@@ -102,7 +102,7 @@
       <h4>Săptămâna trecută</h4>
       <p id="trecut-nume" class="scris"></p>
     </div>
-    <p class="carnet-toti"><a href="sustinatori.html">Vezi toți susținătorii</a></p>
+    <p class="carnet-toti"><a href="sustinatori">Vezi toți susținătorii</a></p>
   </div>
 </section>
 
@@ -160,7 +160,7 @@
     <div>
       <h2 id="t-urmareste">Toată povestea, într-o carte</h2>
       <p>Don Mihai își scrie singur povestea: câte o pagină pentru fiecare episod, de la noaptea focului până azi.</p>
-      <p class="butoane"><a class="buton" href="carte.html">Deschide cartea</a></p>
+      <p class="butoane"><a class="buton" href="carte">Deschide cartea</a></p>
     </div>
     <div class="bilet" id="bilet" hidden><h3>Indiciul săptămânii</h3><p class="scris" id="indiciu-text"></p></div>
   </div>
@@ -168,7 +168,7 @@
 </main>
 
 <footer>
-  <p><a href="carte.html">Cartea</a>, <a href="sustinatori.html">toți susținătorii</a>, <a href="https://ig.me/j/EJTkWrbEy7X6D5uk/" target="_blank" rel="noopener">grupul familiei</a>, <a href="https://www.youtube.com/@DonMihai" rel="noopener">canalul de YouTube</a></p>
+  <p><a href="carte">Cartea</a>, <a href="sustinatori">toți susținătorii</a>, <a href="https://ig.me/j/EJTkWrbEy7X6D5uk/" target="_blank" rel="noopener">grupul familiei</a>, <a href="https://www.youtube.com/@DonMihai" rel="noopener">canalul de YouTube</a></p>
   <p>Don Mihai este o poveste inventată. Imaginile și vocile sunt generate cu AI.</p>
   <details>
     <summary>Contact și confidențialitate</summary>

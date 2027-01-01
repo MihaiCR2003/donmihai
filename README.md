@@ -17,14 +17,14 @@
    Înregistrările MX (e-mail) rămân neatinse.
 5. După ce merge domeniul (poate dura până la 24 de ore), bifează „Enforce HTTPS”.
 
-## Pagina de admin (mihaicr.ro/admin.html)
+## Pagina de admin (mihaicr.ro/admin)
 Aici adaugi numele și linkul Revolut. Te conectezi cu o cheie GitHub, nu cu parola contului.
 
 1. GitHub → poza ta → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token.
 2. Repository access: **Only select repositories** → alege doar repository-ul site-ului.
 3. Permissions → Repository permissions → **Contents: Read and write**. Nimic altceva.
 4. Alege o dată de expirare, generează cheia și copiaz-o. GitHub o arată o singură dată.
-5. Deschide mihaicr.ro/admin.html și lipește cheia.
+5. Deschide mihaicr.ro/admin și lipește cheia.
 
 Cheia nu se trimite nimănui și nu se pune în fișierele site-ului. Dacă o pierzi sau crezi că a văzut-o cineva, șterge-o din aceeași pagină GitHub și fă alta.
 
