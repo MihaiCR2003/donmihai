@@ -1,8 +1,8 @@
 /* Se completează din pagina de admin. */
 window.DON_MIHAI = {
   "revolut": "mihaicr23",
-  "indiciu": "Trei genți, trei locuri. Oamenii lui Radu au venit doar la una. Cine este trădătorul?",
-  "cartePana": 28,
+  "indiciu": "Radu a pierdut taxa și a spus un singur cuvânt: „Bine.” Ce pregătește?",
+  "cartePana": 29,
   "efect": "",
   "banda": "🎆An Nou Fericit !🎆",
   "donatori": {
