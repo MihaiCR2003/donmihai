@@ -42,3 +42,14 @@
 .joc-prezentare{display:grid;gap:1.3rem;justify-items:stretch;min-width:0}.joc-prezentare .vertical{justify-self:center}
 .joc-sunet{justify-self:start;min-height:2.75rem;background:var(--galben);color:var(--cerneala);border:3px solid var(--cerneala);font:700 1.1rem/1.2 'Zilla Slab',Georgia,serif;padding:.6em 1.1em;cursor:pointer}.joc-sunet[hidden]{display:none}.joc-sunet:hover{background:#ffe06a}.joc-sunet:focus-visible{outline:4px solid var(--galben);outline-offset:4px}
 .joc-texte h3{margin:1.6rem 0 .5rem;font-size:1.25rem}
+/* Descărcări și note */
+.joc-descarcari{margin:0 0 .6rem;font-size:1.25rem}.joc-descarcari strong{font:400 1.7rem/1 Bevan,Rockwell,Georgia,serif;color:var(--galben)}
+.stele{display:inline-flex;gap:.12em}.stele svg,.alege-stele svg{display:block;width:1.25em;height:1.25em;overflow:visible}
+.stele .gol,.alege-stele .gol{fill:transparent;stroke:currentColor;stroke-width:1.6}.stele .plin,.alege-stele .plin{fill:var(--galben);stroke:var(--galben);stroke-width:1.6}.jocuri-lista .stele .plin{stroke:var(--cerneala)}
+.jocuri-lista .joc-cifre:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:.5em}
+.joc-nota{max-width:44rem}.nota-rez{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem;margin:0 0 1.4rem;font-size:1.25rem}.nota-rez strong{font:400 3rem/1 Bevan,Rockwell,Georgia,serif;color:var(--galben)}.nota-rez .stele{font-size:1.5rem}
+.joc-nota fieldset{border:0;margin:0 0 1.2rem;padding:0}.joc-nota legend{padding:0;margin-bottom:.6rem;font-weight:700}
+.alege-stele{display:inline-flex;margin-left:-.35rem}.alege-stele label{cursor:pointer;padding:.35rem;font-size:2rem;min-width:2.9rem}
+.alege-stele label:not(.da) .plin{fill:transparent;stroke:none}.alege-stele label:focus-within{outline:3px solid var(--galben);outline-offset:-1px}
+.joc-nota .buton:disabled{opacity:.5;cursor:default}
+.joc-nota form .mic{margin:1.3rem 0 0;font-weight:700}

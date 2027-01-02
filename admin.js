@@ -529,6 +529,8 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
     if (!ciorna.nume || !ciorna.scurt) return;
     ciorna.clipuri = clip; delete ciorna.video; delete ciorna.scurt_yt; ciorna.data = k(azi);
     ciorna.fisiere = f.map(function (x) { return { pentru: x.pentru, link: x.link, marime: x.marime || 0, sha: x.sha || "" }; });
+    // fișierele înlocuite rămân la numărătoarea de descărcări
+    if (deMutat >= 0) { var ar = (ciorna.arhiva || []).concat((date.jocuri[deMutat].fisiere || []).map(function (x) { return x.link; })).filter(function (x, i, a) { return x && a.indexOf(x) === i && !ciorna.fisiere.some(function (q) { return q.link === x; }); }); if (ar.length) ciorna.arhiva = ar; else delete ciorna.arhiva; }
     if (deMutat >= 0) date.jocuri[deMutat] = ciorna; else { ciorna.id = idLiber(ciorna.nume); date.jocuri.unshift(ciorna); }
     var ascuns = ciorna.ascuns; inchideJoc(); jocuri(); verifica(); $("salveaza").onclick();
     if (lucreaza) mesaj(ascuns ? "Salvez jocul. E ascuns, deci nu apare pe site până nu îl pornești." : f.length ? "Public jocul acum. În vreun minut îl vezi pe site." : "Public jocul fără fișier de descărcat. Pe site va scrie „Descărcarea apare în curând”.", !f.length && !ascuns); $("mesaj").scrollIntoView({ block: "center" });
@@ -536,10 +538,12 @@ try { if (/^https?:/.test(location.protocol) && /\.html$/.test(location.pathname
   function jocuri() {
     var u = $("jocuri"); u.textContent = "";
     date.jocuri.forEach(function (j, i) {
-      var d = (j.fisiere || []).reduce(function (t, f) { var a = assets.filter(function (x) { return x.link === f.link; })[0]; return a ? t + a.descarcari : t; }, 0), c = "joc-" + j.id, are = JSON.parse(salvat).jocuri.some(function (x) { return x.id === j.id && !x.ascuns; });
+      var d = (j.fisiere || []).concat((j.arhiva || []).map(function (x) { return { link: x }; })).reduce(function (t, f) { var a = assets.filter(function (x) { return x.link === f.link; })[0]; return a ? t + a.descarcari : t; }, 0), c = "joc-" + j.id, are = JSON.parse(salvat).jocuri.some(function (x) { return x.id === j.id && !x.ascuns; });
+      var nota = el("small", { hidden: true });
+      peRand([1, 2, 3, 4, 5], function (n) { return numara("nota-" + j.id + "-" + n); }).then(function (N) { var s = N.reduce(function (a, b) { return a + b; }, 0); nota.textContent = s ? "Nota " + (N.reduce(function (a, b, q) { return a + b * (q + 1); }, 0) / s).toLocaleString("ro-RO", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " din 5, " + nr(s, "notă", "note") : "Fără note încă"; nota.hidden = false; }).catch(function () {});
       u.appendChild(el("li", { "class": j.ascuns ? "oprita" : "" }, [
         el("input", { type: "checkbox", role: "switch", "class": "comutator", id: c, checked: !j.ascuns, onchange: function () { j.ascuns = !this.checked; jocuri(); verifica(); $(c).focus(); } }),
-        el("label", { "for": c }, [el("b", { text: j.nume }), el("small", { text: (j.ascuns ? "Ascuns" : "Pe site") + ((j.fisiere || []).length ? ", " + nr(d, "descărcare", "descărcări") : ", fără fișier de descărcat") })]),
+        el("label", { "for": c }, [el("b", { text: j.nume }), el("small", { text: (j.ascuns ? "Ascuns" : "Pe site") + ((j.fisiere || []).length ? ", " + nr(d, "descărcare", "descărcări") : ", fără fișier de descărcat") }), nota]),
         el("span", { "class": "fapte" }, [
           el("button", { type: "button", "class": "mic-buton", text: "Modifică", "aria-label": "Modifică: " + j.nume, onclick: function () { mesaj(""); deschideJoc(i); } })].concat(
           i ? [el("button", { type: "button", "class": "ca-link", text: "Mută sus", "aria-label": "Mută sus: " + j.nume, onclick: function () { date.jocuri.splice(i - 1, 0, date.jocuri.splice(i, 1)[0]); jocuri(); verifica(); } })] : [],

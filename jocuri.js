@@ -9,6 +9,44 @@
   function gazda(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
   var pe = function (j) { return (j.fisiere || []).map(function (f) { return f.pentru; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }); };
 
+  // Descărcările le numără GitHub, la fiecare fișier. Ținem răspunsul 10 minute, ca să nu-l întrebăm la fiecare pagină
+  function cate(n, unul, multe) { var z = n % 100; return n.toLocaleString("ro-RO") + "\u00a0" + (n === 1 ? unul : (n && (z === 0 || z > 19) ? "de " : "") + multe); }
+  var REP = "https://api.github.com/repos/MihaiCR2003/donmihai/releases?per_page=100", fisiereGit;
+  function descarcari(j) {
+    if (!fisiereGit) fisiereGit = new Promise(function (da, nu) {
+      try { var t = JSON.parse(sessionStorage.getItem("dm-descarcari")); if (t && Date.now() - t.cand < 6e5) return da(t.l); } catch (e) {}
+      fetch(REP).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (R) {
+        var l = {}; R.forEach(function (x) { (x.assets || []).forEach(function (a) { l[a.browser_download_url] = a.download_count; }); });
+        try { sessionStorage.setItem("dm-descarcari", JSON.stringify({ cand: Date.now(), l: l })); } catch (e) {} da(l);
+      }).catch(nu);
+    });
+    // și versiunile vechi ale jocului se adună
+    var U = (j.fisiere || []).map(function (f) { return f.link; }).concat(j.arhiva || []).filter(function (x, i, a) { return a.indexOf(x) === i; });
+    return fisiereGit.then(function (l) { return U.reduce(function (t, u) { return t + (l[u] || 0); }, 0); });
+  }
+
+  // Notele: fiecare stea e un eveniment anonim la GoatCounter (nota-joc-1 … nota-joc-5). Cifrele lui pot întârzia până la 4 ore
+  var GC = "https://donmihai.goatcounter.com/counter/";
+  function votul(id) { try { return JSON.parse(localStorage.getItem("dm-nota-" + id)); } catch (e) { return null; } }
+  function note(id) {
+    return Promise.all([1, 2, 3, 4, 5].map(function (n) {
+      return fetch(GC + "nota-" + encodeURIComponent(id) + "-" + n + ".json").then(function (r) { if (r.status === 404) return { count: "0" }; if (!r.ok) throw 0; return r.json(); }).then(function (d) { return Number(String(d.count).replace(/\D/g, "")) || 0; });
+    }));
+  }
+  function medie(N, v) {
+    N = N.slice(); if (v && N[v.n - 1] <= v.erau) N[v.n - 1]++; // votul tău se vede imediat
+    var c = N.reduce(function (a, b) { return a + b; }, 0); return { c: c, m: c ? N.reduce(function (a, b, i) { return a + b * (i + 1); }, 0) / c : 0 };
+  }
+  function cifra(m) { return m.toLocaleString("ro-RO", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  var SVG = "http://www.w3.org/2000/svg";
+  function stea(plin) {
+    var s = document.createElementNS(SVG, "svg"), p = document.createElementNS(SVG, "path"), q = p.cloneNode();
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
+    [p, q].forEach(function (x, i) { x.setAttribute("d", "M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"); x.setAttribute("class", i ? "plin" : "gol"); s.append(x); });
+    q.style.clipPath = "inset(0 " + (100 - 100 * plin) + "% 0 0)"; return s;
+  }
+  function stele(m) { return el("span", { "class": "stele", "aria-hidden": "true" }, [0, 1, 2, 3, 4].map(function (i) { return stea(Math.max(0, Math.min(1, m - i))); })); }
+
   // Reclama pusă din admin: o poză sau un text cu link, fără urmărire
   function reclama(unde) {
     var r = (window.DON_MIHAI || {}).reclama; if (!r || !r.pornita || !bun(r.link) || !(r.text || r.poza)) return;
@@ -20,9 +58,12 @@
   var ul = document.getElementById("lista-jocuri");
   if (ul) {
     L.slice(0, +ul.getAttribute("data-cate") || 999).forEach(function (j) {
+      var nota = el("small", { "class": "joc-cifre", hidden: "" }), desc = el("small", { hidden: "" });
+      descarcari(j).then(function (n) { if (n) { desc.textContent = cate(n, "descărcare", "descărcări"); desc.hidden = false; } }).catch(function () {});
+      note(j.id).then(function (N) { var x = medie(N, votul(j.id)); if (x.c) { nota.append(stele(x.m), el("span", { text: cifra(x.m) + " din 5, " + cate(x.c, "notă", "note") })); nota.hidden = false; } }).catch(function () {});
       ul.append(el("li", {}, [el("a", { href: "jocuri/" + encodeURIComponent(j.id) }, [
         el("img", { src: poza(j.poza), alt: "", width: 1200, height: 675, loading: "lazy" }),
-        el("span", {}, [el("strong", { text: j.nume }), el("span", { text: j.scurt || "" }), pe(j).length ? el("small", { text: pe(j).join(", ") }) : null])])]));
+        el("span", {}, [el("strong", { text: j.nume }), el("span", { text: j.scurt || "" }), nota, desc, pe(j).length ? el("small", { text: pe(j).join(", ") }) : null])])]));
     });
     var gol = document.getElementById("fara-jocuri"); if (gol) gol.hidden = L.length > 0;
   }
@@ -61,9 +102,42 @@
     if (!bun(f.link)) return; var joaca = f.pentru === "Browser";
     butoane.append(el("li", {}, [el("a", { "class": "buton", href: f.link, rel: "noopener", target: joaca ? "_blank" : null, text: joaca ? "Joacă în browser" : "Descarcă pentru " + f.pentru }), el("small", { text: [marime(f.marime), "de pe " + gazda(f.link)].filter(Boolean).join(", ") })]));
   });
-  var info = el("div", { "class": "joc-info" }, [el("h1", { text: j.nume }), el("p", { "class": "mare", text: j.scurt || "" }), butoane.children.length ? butoane : el("p", { "class": "curand", text: "Descărcarea apare în curând." }),
+  var desc = el("p", { "class": "joc-descarcari", hidden: "" });
+  descarcari(j).then(function (n) { if (n) { desc.append(el("strong", { text: n.toLocaleString("ro-RO") }), cate(n, "descărcare", "descărcări").slice(n.toLocaleString("ro-RO").length) + " până acum"); desc.hidden = false; } }).catch(function () {});
+
+  // Nota: alegi stelele, apoi trimiți. O dată de pe fiecare telefon sau calculator
+  function cutieNota() {
+    var S = el("section", { "class": "joc-nota", "aria-labelledby": "t-nota" }), rez = el("p", { "class": "nota-rez", text: "Se încarcă notele…" }), jos = el("div", { role: "status" }), N = null;
+    S.append(el("h2", { id: "t-nota", text: "Nota jucătorilor" }), rez, jos);
+    function arata() {
+      var x = medie(N, votul(j.id)); rez.textContent = "";
+      if (x.c) rez.append(el("strong", { text: cifra(x.m) }), stele(x.m), el("span", { text: "din 5, " + cate(x.c, "notă", "note") }));
+      else rez.textContent = "Încă nu are nicio notă. Fii primul.";
+    }
+    function multumim(v) { jos.textContent = ""; jos.append(el("p", { text: "Ai dat " + cate(v.n, "stea", "stele") + ". Mulțumim!" })); }
+    function formular() {
+      var b = el("button", { type: "submit", "class": "buton", text: "Trimite nota", disabled: "" }), sp = el("p", { "class": "mic", hidden: "" }), fs = el("fieldset", {}, [el("legend", { text: "L-ai jucat? Câte stele îi dai?" })]), rand = el("div", { "class": "alege-stele" }), ales = 0;
+      function umple(n) { rand.querySelectorAll("label").forEach(function (l, i) { l.classList.toggle("da", i < n); }); }
+      [1, 2, 3, 4, 5].forEach(function (n) {
+        var i = el("input", { type: "radio", name: "nota", value: n, "class": "ascuns" }), l = el("label", { title: cate(n, "stea", "stele") }, [i, stea(1), el("span", { "class": "ascuns", text: cate(n, "stea", "stele") })]);
+        i.onchange = function () { ales = n; umple(n); b.disabled = false; }; l.onmouseenter = function () { umple(n); }; rand.append(l);
+      });
+      rand.onmouseleave = function () { umple(ales); }; fs.append(rand);
+      var f = el("form", {}, [fs, b, sp]); jos.append(f);
+      f.onsubmit = function (e) {
+        e.preventDefault(); if (!ales) return; var g = window.goatcounter, oprit = !g || !g.count ? "Nota nu s-a putut trimite. Dacă ai un blocator de reclame, oprește-l pe pagina asta și încearcă din nou." : g.filter && g.filter() ? "Pe aparatul ăsta numărătoarea e oprită, așa că nota nu s-ar pune." : "";
+        if (oprit) { sp.textContent = oprit; sp.hidden = false; return; }
+        g.count({ path: "nota-" + j.id + "-" + ales, title: cate(ales, "stea", "stele") + ": " + j.nume, event: true });
+        var v = { n: ales, erau: N[ales - 1] }; try { localStorage.setItem("dm-nota-" + j.id, JSON.stringify(v)); } catch (x) {}
+        arata(); multumim(v);
+      };
+    }
+    note(j.id).then(function (x) { N = x; arata(); var v = votul(j.id); if (v) multumim(v); else formular(); }).catch(function () { rez.textContent = "Notele nu se pot încărca acum. Dacă ai un blocator de reclame, oprește-l pe pagina asta."; });
+    return S;
+  }
+  var info = el("div", { "class": "joc-info" }, [el("h1", { text: j.nume }), el("p", { "class": "mare", text: j.scurt || "" }), butoane.children.length ? butoane : el("p", { "class": "curand", text: "Descărcarea apare în curând." }), desc,
     j.versiune || j.data ? el("p", { "class": "mic", text: [j.versiune ? "Versiunea " + j.versiune : "", j.data ? (j.versiune ? "actualizat pe " : "Actualizat pe ") + new Date(j.data + "T12:00").toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" }) : ""].filter(Boolean).join(", ") }) : null]);
-  M.append(el("div", { "class": "joc-sus" }, [cadru, info]));
+  M.append(el("div", { "class": "joc-sus" }, [cadru, info]), cutieNota());
 
   if (clip.length > 1) M.append(el("section", {}, [el("h2", { text: clip.length > 2 ? "Mai multe videoclipuri" : "Încă un videoclip" }), el("ul", { "class": "joc-clipuri" }, clip.slice(1).map(function (c, i) {
     return el("li", {}, [cadruVideo(c, P.length ? P[i % P.length] : poza(j.poza), "Pornește"), c.titlu ? el("p", { text: c.titlu }) : null]);
